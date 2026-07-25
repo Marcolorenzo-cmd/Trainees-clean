@@ -1,0 +1,204 @@
+
+> build
+> vite build
+
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+vite v8.1.5 building client environment for production...
+[2Ktransforming...[plugin tanstack-start-core::server-fn:client] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:34:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:85:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:108:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:127:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:client] /tmp/cc-agent/69268170/project/src/lib/rootAdmin.functions.ts:10:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+
+/__l5e/assets-v1/85232a3a-4d61-402f-ac81-f05e52a9ef73/marco-bg.png referenced in /__l5e/assets-v1/85232a3a-4d61-402f-ac81-f05e52a9ef73/marco-bg.png didn't resolve at build time, it will remain unchanged to be resolved at runtime
+
+/__l5e/assets-v1/796f9fa2-9092-44a3-b62b-debb5aeaf10c/marco-bg-v2.jpg referenced in /__l5e/assets-v1/796f9fa2-9092-44a3-b62b-debb5aeaf10c/marco-bg-v2.jpg didn't resolve at build time, it will remain unchanged to be resolved at runtime
+✓ 2993 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/public/assets/styles-DOlqHIs9.css              265.09 kB │ gzip:  38.29 kB
+.output/public/assets/invariant-DEEwAagU.js              0.06 kB │ gzip:   0.08 kB
+.output/public/assets/w._slug.admin-B3s1OK7q.js          0.07 kB │ gzip:   0.08 kB
+.output/public/assets/rootAdmin.functions-Bzv3fFhq.js    0.18 kB │ gzip:   0.18 kB
+.output/public/assets/useParams-Bxmt-CDP.js              0.89 kB │ gzip:   0.49 kB
+.output/public/assets/w._slug.dashboard-B04TtSG3.js      0.94 kB │ gzip:   0.54 kB
+.output/public/assets/redirect-CaDPrkdo.js               0.94 kB │ gzip:   0.52 kB
+.output/public/assets/settings-Dd0oSDgB.js               1.23 kB │ gzip:   0.67 kB
+.output/public/assets/schedule-Cnqda3Id.js               1.59 kB │ gzip:   0.80 kB
+.output/public/assets/TimeSimulator-DGwxYojb.js          2.69 kB │ gzip:   0.97 kB
+.output/public/assets/auth-BUtuKRwK.js                   2.99 kB │ gzip:   1.32 kB
+.output/public/assets/undo-Wl4ReMO8.js                   3.39 kB │ gzip:   1.37 kB
+.output/public/assets/routes-D5pRNPC_.js                 5.58 kB │ gzip:   2.05 kB
+.output/public/assets/w._slug-DZBq30a8.js                7.08 kB │ gzip:   2.52 kB
+.output/public/assets/link-Bgp4kCiX.js                   7.83 kB │ gzip:   3.33 kB
+.output/public/assets/useNavigate-CYv9a3ON.js           19.65 kB │ gzip:   7.11 kB
+.output/public/assets/createServerFn-GSqH7hgi.js        35.63 kB │ gzip:  11.60 kB
+.output/public/assets/attendance-ByO10CmY.js            35.95 kB │ gzip:  10.29 kB
+.output/public/assets/ChatWidget-67MAHYW1.js            68.21 kB │ gzip:  21.37 kB
+.output/public/assets/dashboard-DDGBCTc2.js            119.66 kB │ gzip:  33.06 kB
+.output/public/assets/workspace-CtlmvE98.js            216.68 kB │ gzip:  56.72 kB
+.output/public/assets/index-CfoTQrRm.js                769.11 kB │ gzip: 223.95 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection-transform-cache (62%)
+  - vite-tsconfig-paths (26%)
+  - tanstack-start-core:import-protection (12%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 11.74s
+vite v8.1.5 building ssr environment for production...
+[2Ktransforming...[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts?tss-serverfn-split:34:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts?tss-serverfn-split:85:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts?tss-serverfn-split:108:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts?tss-serverfn-split:127:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/rootAdmin.functions.ts?tss-serverfn-split:10:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/rootAdmin.functions.ts:10:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:34:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:85:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:108:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+[plugin tanstack-start-core::server-fn:ssr] /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:127:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+✓ 118 modules transformed.
+rendering chunks...
+computing gzip size...
+node_modules/.nitro/vite/services/ssr/assets/styles-DOlqHIs9.css                                265.09 kB │ gzip: 38.29 kB
+node_modules/.nitro/vite/services/ssr/assets/w._slug.admin-D9EjHLgv.js                            0.19 kB │ gzip:  0.15 kB
+node_modules/.nitro/vite/services/ssr/assets/empty-plugin-adapters-D9UWiqvJ.js                    0.22 kB │ gzip:  0.16 kB
+node_modules/.nitro/vite/services/ssr/assets/rolldown-runtime-D7D4PA-g.js                         0.36 kB │ gzip:  0.25 kB
+node_modules/.nitro/vite/services/ssr/assets/createServerRpc-B90ckaqP.js                          0.40 kB │ gzip:  0.27 kB
+node_modules/.nitro/vite/services/ssr/assets/createSsrRpc-DpLjR09b.js                             0.60 kB │ gzip:  0.37 kB
+node_modules/.nitro/vite/services/ssr/assets/serverTime.functions-Dgs2Yi2J.js                     0.67 kB │ gzip:  0.35 kB
+node_modules/.nitro/vite/services/ssr/assets/rootAdmin.functions-DwOPpPVP.js                      0.72 kB │ gzip:  0.45 kB
+node_modules/.nitro/vite/services/ssr/assets/createMiddleware-B_4t7rW1.js                         0.83 kB │ gzip:  0.32 kB
+node_modules/.nitro/vite/services/ssr/assets/w._slug.dashboard-BYnwvbY3.js                        1.54 kB │ gzip:  0.71 kB
+node_modules/.nitro/vite/services/ssr/assets/client-DN4VJ9P3.js                                   1.69 kB │ gzip:  0.81 kB
+node_modules/.nitro/vite/services/ssr/assets/client.server-Bw6iWMJ-.js                            1.72 kB │ gzip:  0.78 kB
+node_modules/.nitro/vite/services/ssr/assets/__23tanstack-start-server-fn-resolver-CHuvnyPM.js    1.78 kB │ gzip:  0.74 kB
+node_modules/.nitro/vite/services/ssr/assets/start-BF36o5Nn.js                                    1.86 kB │ gzip:  0.83 kB
+node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-BY58j4fe.js               1.87 kB │ gzip:  0.70 kB
+node_modules/.nitro/vite/services/ssr/assets/settings-D_jtPkTp.js                                 2.30 kB │ gzip:  0.98 kB
+node_modules/.nitro/vite/services/ssr/assets/request-response-BEPp1C2k.js                         2.38 kB │ gzip:  0.88 kB
+node_modules/.nitro/vite/services/ssr/assets/rootAdmin.functions-Ckbt1kaT.js                      2.39 kB │ gzip:  1.02 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-middleware-tiFBA43n.js                          2.66 kB │ gzip:  1.09 kB
+node_modules/.nitro/vite/services/ssr/assets/workspace-CbUf6Rzp.js                                2.68 kB │ gzip:  0.96 kB
+node_modules/.nitro/vite/services/ssr/index.js                                                    3.27 kB │ gzip:  1.41 kB
+node_modules/.nitro/vite/services/ssr/assets/schedule-CZ62QvdT.js                                 3.39 kB │ gzip:  1.40 kB
+node_modules/.nitro/vite/services/ssr/assets/TimeSimulator-DrLCLmmM.js                            4.09 kB │ gzip:  1.14 kB
+node_modules/.nitro/vite/services/ssr/assets/auth-akwFekke.js                                     4.43 kB │ gzip:  1.64 kB
+node_modules/.nitro/vite/services/ssr/assets/undo-JYlipzHi.js                                     6.54 kB │ gzip:  2.23 kB
+node_modules/.nitro/vite/services/ssr/assets/coaches.functions-Bnxay5H1.js                        8.29 kB │ gzip:  2.07 kB
+node_modules/.nitro/vite/services/ssr/assets/routes--b4HSZoR.js                                   8.80 kB │ gzip:  2.68 kB
+node_modules/.nitro/vite/services/ssr/assets/createServerFn-CIHAFgYl.js                           9.82 kB │ gzip:  2.99 kB
+node_modules/.nitro/vite/services/ssr/assets/w._slug-C5OxJfRs.js                                 10.78 kB │ gzip:  3.19 kB
+node_modules/.nitro/vite/services/ssr/assets/router-FMiT6pQi.js                                  20.02 kB │ gzip:  6.15 kB
+node_modules/.nitro/vite/services/ssr/assets/attendance-_2ynYcDk.js                              47.08 kB │ gzip: 10.82 kB
+node_modules/.nitro/vite/services/ssr/assets/server-CJ7igqUv.js                                  53.29 kB │ gzip: 13.72 kB
+node_modules/.nitro/vite/services/ssr/assets/ChatWidget-BsHRzkur.js                              92.22 kB │ gzip: 23.80 kB
+node_modules/.nitro/vite/services/ssr/assets/dashboard-cuPzN8RV.js                              176.19 kB │ gzip: 40.82 kB
+node_modules/.nitro/vite/services/ssr/assets/admin-BuGYXhKF.js                                  456.05 kB │ gzip: 98.84 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - tanstack-start-core:import-protection-transform-cache (35%)
+  - vite-tsconfig-paths (26%)
+  - tanstack-start-core:import-protection (20%)
+  - tanstack-router:code-splitter:compile-reference-file (11%)
+  - tanstack-start-core::server-fn:ssr (5%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 5.17s
+[nitro] ◐ Building [Nitro] (preset: cloudflare-module, compatibility: 2026-07-25)
+[nitro] ✔ Generated public .output/public
+vite v8.1.5 building nitro environment for production...
+
+ WARN  inlineDynamicImports option is ignored because the codeSplitting option is specified.
+
+[2Ktransforming...✓ 3014 modules transformed.
+rendering chunks...
+computing gzip size...
+.output/server/_ssr/w._slug.admin-D9EjHLgv.mjs                       0.22 kB │ gzip:   0.17 kB
+.output/server/_ssr/empty-plugin-adapters-D9UWiqvJ.mjs               0.23 kB │ gzip:   0.16 kB
+.output/server/_ssr/createServerRpc-B90ckaqP.mjs                     0.40 kB │ gzip:   0.27 kB
+.output/server/_ssr/rolldown-runtime-D7D4PA-g.mjs                    0.41 kB │ gzip:   0.29 kB
+.output/server/_chunks/ssr-renderer.mjs                              0.60 kB │ gzip:   0.36 kB
+.output/server/_ssr/createSsrRpc-DpLjR09b.mjs                        0.61 kB │ gzip:   0.38 kB
+.output/server/_ssr/serverTime.functions-Dgs2Yi2J.mjs                0.69 kB │ gzip:   0.39 kB
+.output/server/_ssr/rootAdmin.functions-DwOPpPVP.mjs                 0.77 kB │ gzip:   0.48 kB
+.output/server/_libs/tanstack__react-query.mjs                       0.78 kB │ gzip:   0.39 kB
+.output/server/_ssr/createMiddleware-B_4t7rW1.mjs                    0.83 kB │ gzip:   0.33 kB
+.output/server/_libs/@radix-ui/react-id+[...].mjs                    0.99 kB │ gzip:   0.53 kB
+.output/server/_libs/dnd-kit__modifiers.mjs                          1.12 kB │ gzip:   0.43 kB
+.output/server/_libs/hookable.mjs                                    1.16 kB │ gzip:   0.51 kB
+.output/server/_libs/radix-ui__react-compose-refs.mjs                1.24 kB │ gzip:   0.59 kB
+.output/server/_runtime.mjs                                          1.40 kB │ gzip:   0.66 kB
+.output/server/_libs/radix-ui__react-focus-guards.mjs                1.54 kB │ gzip:   0.70 kB
+.output/server/_ssr/start-BF36o5Nn.mjs                               1.76 kB │ gzip:   0.80 kB
+.output/server/_ssr/client-DN4VJ9P3.mjs                              1.78 kB │ gzip:   0.87 kB
+.output/server/_ssr/client.server-Bw6iWMJ-.mjs                       1.82 kB │ gzip:   0.83 kB
+.output/server/_libs/radix-ui__primitive.mjs                         1.83 kB │ gzip:   0.72 kB
+.output/server/__23tanstack-start-server-fn-resolver-CHuvnyPM.mjs    1.87 kB │ gzip:   0.79 kB
+.output/server/_tanstack-start-manifest_v-BY58j4fe.mjs               1.92 kB │ gzip:   0.74 kB
+.output/server/_ssr/w._slug.dashboard-BYnwvbY3.mjs                   1.99 kB │ gzip:   0.84 kB
+.output/server/_ssr/request-response-BEPp1C2k.mjs                    2.42 kB │ gzip:   0.92 kB
+.output/server/_ssr/rootAdmin.functions-Ckbt1kaT.mjs                 2.42 kB │ gzip:   1.05 kB
+.output/server/_ssr/workspace-CbUf6Rzp.mjs                           2.73 kB │ gzip:   1.00 kB
+.output/server/_ssr/settings-D_jtPkTp.mjs                            2.73 kB │ gzip:   1.12 kB
+.output/server/_ssr/auth-middleware-tiFBA43n.mjs                     2.76 kB │ gzip:   1.13 kB
+.output/server/_libs/class-variance-authority+clsx.mjs               3.17 kB │ gzip:   1.24 kB
+.output/server/_ssr/ssr.mjs                                          3.21 kB │ gzip:   1.42 kB
+.output/server/_ssr/schedule-CZ62QvdT.mjs                            3.43 kB │ gzip:   1.44 kB
+.output/server/_ssr/TimeSimulator-DrLCLmmM.mjs                       4.82 kB │ gzip:   1.22 kB
+.output/server/_ssr/auth-akwFekke.mjs                                5.15 kB │ gzip:   1.79 kB
+.output/server/_libs/radix-ui__react-context+react.mjs               5.74 kB │ gzip:   1.68 kB
+.output/server/_libs/zustand.mjs                                     6.67 kB │ gzip:   2.07 kB
+.output/server/_ssr/undo-JYlipzHi.mjs                                6.96 kB │ gzip:   2.38 kB
+.output/server/_ssr/coaches.functions-Bnxay5H1.mjs                   8.33 kB │ gzip:   2.10 kB
+.output/server/_libs/radix-ui__react-focus-scope.mjs                 8.46 kB │ gzip:   2.51 kB
+.output/server/_libs/floating-ui__react-dom.mjs                      9.34 kB │ gzip:   2.69 kB
+.output/server/_ssr/createServerFn-CIHAFgYl.mjs                      9.39 kB │ gzip:   2.99 kB
+.output/server/_libs/h3-v2+rou3+srvx.mjs                             9.87 kB │ gzip:   3.06 kB
+.output/server/_ssr/routes--b4HSZoR.mjs                             10.04 kB │ gzip:   2.83 kB
+.output/server/_libs/date-fns__tz.mjs                               11.58 kB │ gzip:   3.33 kB
+.output/server/_libs/tanstack__history.mjs                          12.09 kB │ gzip:   3.48 kB
+.output/server/_ssr/w._slug-C5OxJfRs.mjs                            12.12 kB │ gzip:   3.33 kB
+.output/server/_libs/dnd-kit__sortable.mjs                          12.28 kB │ gzip:   3.43 kB
+.output/server/_libs/supabase__functions-js.mjs                     12.52 kB │ gzip:   3.47 kB
+.output/server/index.mjs                                            13.87 kB │ gzip:   4.12 kB
+.output/server/_libs/h3+rou3+srvx.mjs                               16.62 kB │ gzip:   4.80 kB
+.output/server/_libs/dnd-kit__accessibility+react.mjs               16.83 kB │ gzip:   4.71 kB
+.output/server/_libs/@radix-ui/react-dismissable-layer+[...].mjs    19.80 kB │ gzip:   4.56 kB
+.output/server/_ssr/router-FMiT6pQi.mjs                             20.52 kB │ gzip:   6.26 kB
+.output/server/_libs/@floating-ui/dom+[...].mjs                     25.38 kB │ gzip:   6.57 kB
+.output/server/_libs/@floating-ui/core+[...].mjs                    25.57 kB │ gzip:   6.33 kB
+.output/server/_libs/lucide-react.mjs                               36.09 kB │ gzip:   6.75 kB
+.output/server/_libs/supabase__supabase-js.mjs                      36.30 kB │ gzip:  10.75 kB
+.output/server/_libs/tanstack__query-core.mjs                       48.17 kB │ gzip:  10.70 kB
+.output/server/_ssr/attendance-_2ynYcDk.mjs                         48.26 kB │ gzip:  11.28 kB
+.output/server/_libs/supabase__phoenix.mjs                          50.54 kB │ gzip:  12.76 kB
+.output/server/_ssr/server-CJ7igqUv.mjs                             52.09 kB │ gzip:  13.65 kB
+.output/server/_libs/@radix-ui/react-popover+[...].mjs              61.46 kB │ gzip:  15.54 kB
+.output/server/_libs/supabase__realtime-js+unenv.mjs                78.21 kB │ gzip:  20.00 kB
+.output/server/_libs/@tanstack/router-core+[...].mjs                80.24 kB │ gzip:  20.17 kB
+.output/server/_libs/tailwind-merge.mjs                             88.13 kB │ gzip:  15.66 kB
+.output/server/_libs/@dnd-kit/core+[...].mjs                        90.53 kB │ gzip:  20.36 kB
+.output/server/_ssr/ChatWidget-BsHRzkur.mjs                         98.28 kB │ gzip:  24.09 kB
+.output/server/_libs/supabase__postgrest-js.mjs                    105.41 kB │ gzip:  21.66 kB
+.output/server/_libs/date-fns.mjs                                  112.67 kB │ gzip:  20.62 kB
+.output/server/_libs/@supabase/storage-js+[...].mjs                119.50 kB │ gzip:  22.34 kB
+.output/server/_libs/react-day-picker.mjs                          135.36 kB │ gzip:  26.50 kB
+.output/server/_ssr/dashboard-cuPzN8RV.mjs                         194.59 kB │ gzip:  41.68 kB
+.output/server/_libs/supabase__auth-js.mjs                         302.19 kB │ gzip:  60.25 kB
+.output/server/_ssr/admin-BuGYXhKF.mjs                             496.02 kB │ gzip: 100.48 kB
+.output/server/_libs/@tanstack/react-router+[...].mjs              657.64 kB │ gzip: 138.38 kB
+
+✓ built in 4.88s
+[nitro] ℹ Using auto generated worker name: tanstack-start-ts
+ℹ Generated .output/server/wrangler.json
+ℹ Generated .wrangler/deploy/config.json
+ℹ Generated .output/public/_headers
+ℹ Generated .output/nitro.json
+[nitro] ✔ You can preview this build using npx vite preview
+[nitro] ✔ You can deploy this build using npx nitro deploy --prebuilt

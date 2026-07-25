@@ -1,0 +1,22 @@
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+  VITE v8.1.5  ready in 4190 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: http://169.254.8.1:5173/
+  ➜  Network: http://169.254.9.1:5173/
+  ➜  Network: http://169.254.169.1:5173/
+10:35:03 PM [vite] (client) [optimizer] bundling dependencies...
+10:35:08 PM [vite] (ssr) connected.
+10:35:15 PM [vite] (ssr) warning: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:34:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+  Plugin: tanstack-start-core::server-fn:ssr
+  File: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts
+10:35:15 PM [vite] (ssr) warning: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:85:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+  Plugin: tanstack-start-core::server-fn:ssr
+  File: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts
+10:35:15 PM [vite] (ssr) warning: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:108:39 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+  Plugin: tanstack-start-core::server-fn:ssr
+  File: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts
+10:35:15 PM [vite] (ssr) warning: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts:127:35 createServerFn().inputValidator() is deprecated. Use createServerFn().validator() instead.
+  Plugin: tanstack-start-core::server-fn:ssr
+  File: /tmp/cc-agent/69268170/project/src/lib/coaches.functions.ts
