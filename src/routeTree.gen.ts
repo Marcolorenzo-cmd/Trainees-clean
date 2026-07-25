@@ -9,24 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as WSlugRouteImport } from './routes/w.$slug'
-import { Route as WSlugDashboardRouteImport } from './routes/w.$slug.dashboard'
-import { Route as WSlugAdminRouteImport } from './routes/w.$slug.admin'
 import { Route as ApiPublicDriveVideoRouteImport } from './routes/api/public/drive-video'
+import { Route as WSlugAdminRouteImport } from './routes/w.$slug.admin'
+import { Route as WSlugDashboardRouteImport } from './routes/w.$slug.dashboard'
 import { Route as ApiPublicHooksAutoAbsentRouteImport } from './routes/api/public/hooks/auto-absent'
 
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -34,9 +29,14 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WSlugRoute = WSlugRouteImport.update({
@@ -44,20 +44,20 @@ const WSlugRoute = WSlugRouteImport.update({
   path: '/w/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WSlugDashboardRoute = WSlugDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => WSlugRoute,
+const ApiPublicDriveVideoRoute = ApiPublicDriveVideoRouteImport.update({
+  id: '/api/public/drive-video',
+  path: '/api/public/drive-video',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const WSlugAdminRoute = WSlugAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
   getParentRoute: () => WSlugRoute,
 } as any)
-const ApiPublicDriveVideoRoute = ApiPublicDriveVideoRouteImport.update({
-  id: '/api/public/drive-video',
-  path: '/api/public/drive-video',
-  getParentRoute: () => rootRouteImport,
+const WSlugDashboardRoute = WSlugDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => WSlugRoute,
 } as any)
 const ApiPublicHooksAutoAbsentRoute =
   ApiPublicHooksAutoAbsentRouteImport.update({
@@ -148,18 +148,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -169,11 +162,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/w/$slug': {
@@ -183,12 +183,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/w/$slug/dashboard': {
-      id: '/w/$slug/dashboard'
-      path: '/dashboard'
-      fullPath: '/w/$slug/dashboard'
-      preLoaderRoute: typeof WSlugDashboardRouteImport
-      parentRoute: typeof WSlugRoute
+    '/api/public/drive-video': {
+      id: '/api/public/drive-video'
+      path: '/api/public/drive-video'
+      fullPath: '/api/public/drive-video'
+      preLoaderRoute: typeof ApiPublicDriveVideoRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/w/$slug/admin': {
       id: '/w/$slug/admin'
@@ -197,12 +197,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WSlugAdminRouteImport
       parentRoute: typeof WSlugRoute
     }
-    '/api/public/drive-video': {
-      id: '/api/public/drive-video'
-      path: '/api/public/drive-video'
-      fullPath: '/api/public/drive-video'
-      preLoaderRoute: typeof ApiPublicDriveVideoRouteImport
-      parentRoute: typeof rootRouteImport
+    '/w/$slug/dashboard': {
+      id: '/w/$slug/dashboard'
+      path: '/dashboard'
+      fullPath: '/w/$slug/dashboard'
+      preLoaderRoute: typeof WSlugDashboardRouteImport
+      parentRoute: typeof WSlugRoute
     }
     '/api/public/hooks/auto-absent': {
       id: '/api/public/hooks/auto-absent'
@@ -238,3 +238,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
