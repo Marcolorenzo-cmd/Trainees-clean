@@ -1,0 +1,1 @@
+ALTER TABLE public.admin_evaluations ADD COLUMN IF NOT EXISTS finalized_at TIMESTAMPTZ;

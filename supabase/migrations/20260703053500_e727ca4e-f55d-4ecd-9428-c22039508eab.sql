@@ -1,0 +1,1 @@
+ALTER TABLE public.attendance ADD COLUMN IF NOT EXISTS original_status text; ALTER TABLE public.attendance ADD COLUMN IF NOT EXISTS original_reason text;

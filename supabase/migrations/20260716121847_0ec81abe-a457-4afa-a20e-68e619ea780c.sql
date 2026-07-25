@@ -1,0 +1,2 @@
+DELETE FROM public.attendance_report_snapshots WHERE workspace_id = '00000000-0000-0000-0000-000000000001';
+DELETE FROM public.app_settings WHERE workspace_id = '00000000-0000-0000-0000-000000000001' AND key IN ('attendance_report_manual','attendance_report_overrides');
