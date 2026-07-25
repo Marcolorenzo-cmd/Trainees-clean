@@ -1,0 +1,3311 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+#lovable-badge,
+[id="lovable-badge"],
+a[href*="lovable.dev"]:has(svg),
+div[class*="lovable"][class*="badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  /* Glossy blue/slate palette — light surface, ink text */
+  --background: oklch(0.985 0.005 250);
+  --foreground: oklch(0.16 0.03 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.16 0.03 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.16 0.03 255);
+  --primary: oklch(0.45 0.16 255);            /* sapphire blue */
+  --primary-foreground: oklch(0.985 0.005 250);
+  --secondary: oklch(0.955 0.012 250);
+  --secondary-foreground: oklch(0.22 0.04 255);
+  --muted: oklch(0.955 0.012 250);
+  --muted-foreground: oklch(0.50 0.03 255);
+  --accent: oklch(0.62 0.22 27);               /* red accent */
+  --accent-foreground: oklch(0.985 0.005 250);
+  --destructive: oklch(0.58 0.24 27);
+  --destructive-foreground: oklch(0.985 0.005 250);
+  --border: oklch(0.90 0.012 255);
+  --input: oklch(0.92 0.012 255);
+  --ring: oklch(0.55 0.16 255);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0.005 250);
+  --sidebar-foreground: oklch(0.16 0.03 255);
+  --sidebar-primary: oklch(0.45 0.16 255);
+  --sidebar-primary-foreground: oklch(0.985 0.005 250);
+  --sidebar-accent: oklch(0.955 0.012 250);
+  --sidebar-accent-foreground: oklch(0.22 0.04 255);
+  --sidebar-border: oklch(0.90 0.012 255);
+  --sidebar-ring: oklch(0.55 0.16 255);
+
+  /* Glossy / glass tokens */
+  --glass-bg: oklch(1 0 0 / 0.55);
+  --glass-bg-strong: oklch(1 0 0 / 0.75);
+  --glass-border: oklch(1 0 0 / 0.65);
+  --glass-stroke: oklch(0.45 0.16 255 / 0.18);
+  --glass-shadow: 0 10px 30px -12px oklch(0.30 0.10 255 / 0.35), 0 2px 6px -2px oklch(0.30 0.10 255 / 0.20);
+  --glass-highlight: inset 0 1px 0 oklch(1 0 0 / 0.9), inset 0 -1px 0 oklch(0.45 0.16 255 / 0.08);
+  --gradient-app: radial-gradient(1200px 600px at 8% -10%, oklch(0.78 0.10 255 / 0.55), transparent 60%),
+                  radial-gradient(900px 500px at 100% 0%, oklch(0.55 0.16 255 / 0.35), transparent 55%),
+                  radial-gradient(700px 400px at 50% 110%, oklch(0.62 0.22 27 / 0.18), transparent 60%),
+                  linear-gradient(180deg, oklch(0.97 0.012 255), oklch(0.93 0.018 255));
+  --gradient-login: radial-gradient(1400px 700px at 15% -10%, oklch(0.72 0.14 255 / 0.70), transparent 60%),
+                    radial-gradient(1000px 600px at 105% 5%, oklch(0.52 0.20 255 / 0.55), transparent 55%),
+                    radial-gradient(700px 400px at 50% 115%, oklch(0.55 0.14 255 / 0.30), transparent 60%),
+                    linear-gradient(180deg, oklch(0.93 0.03 255), oklch(0.84 0.04 255));
+  --gradient-primary: linear-gradient(180deg, oklch(0.58 0.17 255), oklch(0.40 0.16 258));
+  --gradient-accent:  linear-gradient(180deg, oklch(0.70 0.22 27), oklch(0.54 0.22 27));
+  --gradient-ink:     linear-gradient(180deg, oklch(0.28 0.04 255), oklch(0.14 0.03 255));
+}
+
+.dark {
+  --background: oklch(0.16 0.03 255);
+  --foreground: oklch(0.984 0.003 247.858);
+  --card: oklch(0.22 0.04 258);
+  --card-foreground: oklch(0.984 0.003 247.858);
+  --popover: oklch(0.22 0.04 258);
+  --popover-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.65 0.18 255);
+  --primary-foreground: oklch(0.985 0.005 250);
+  --secondary: oklch(0.27 0.04 258);
+  --secondary-foreground: oklch(0.984 0.003 247.858);
+  --muted: oklch(0.27 0.04 258);
+  --muted-foreground: oklch(0.704 0.04 256.788);
+  --accent: oklch(0.62 0.22 27);
+  --accent-foreground: oklch(0.984 0.003 247.858);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.551 0.027 264.364);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.22 0.04 258);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.27 0.04 258);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background: var(--gradient-app);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+  }
+}
+
+/* ---------- Glossy / Glass utilities ---------- */
+
+@utility app-bg {
+  background: var(--gradient-app);
+  background-attachment: fixed;
+}
+
+/* ---------- Trainee panel themes (set via [data-theme] on <html>) ---------- */
+
+html[data-theme="midnight"] {
+  --gradient-app:
+    radial-gradient(1200px 600px at 8% -10%, oklch(0.35 0.14 260 / 0.55), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, oklch(0.28 0.14 265 / 0.65), transparent 55%),
+    radial-gradient(700px 400px at 50% 110%, oklch(0.30 0.10 260 / 0.55), transparent 60%),
+    linear-gradient(180deg, oklch(0.15 0.05 260), oklch(0.10 0.04 262));
+}
+
+/* Midnight: dark surfaces, light text, blue accents. Retint glass + white/opacity chrome. */
+html[data-theme="midnight"] {
+  --primary: oklch(0.72 0.17 255);
+  --primary-foreground: oklch(0.10 0.03 260);
+  --ring: oklch(0.72 0.17 255);
+  --glass-bg: oklch(0.22 0.05 262 / 0.72);
+  --glass-bg-strong: oklch(0.20 0.05 262 / 0.85);
+  --glass-border: oklch(0.72 0.17 255 / 0.30);
+  --glass-shadow: 0 10px 30px -12px oklch(0.05 0.05 262 / 0.75), 0 2px 6px -2px oklch(0.05 0.05 262 / 0.55);
+  --glass-highlight: inset 0 1px 0 oklch(1 0 0 / 0.08), inset 0 -1px 0 oklch(0 0 0 / 0.25);
+  --gradient-ink: linear-gradient(180deg, oklch(0.98 0.01 260), oklch(0.82 0.06 260));
+  --gradient-primary: linear-gradient(180deg, oklch(0.72 0.17 255), oklch(0.55 0.18 258));
+}
+html[data-theme="midnight"] body,
+html[data-theme="midnight"] .text-muted-foreground {
+  color: oklch(0.92 0.02 260);
+}
+html[data-theme="midnight"] .text-muted-foreground { color: oklch(0.78 0.03 260); }
+/* Retint hardcoded white glassy surfaces to dark blue */
+html[data-theme="midnight"] .bg-white\/55,
+html[data-theme="midnight"] .bg-white\/60,
+html[data-theme="midnight"] .bg-white\/70,
+html[data-theme="midnight"] .bg-white\/80,
+html[data-theme="midnight"] .bg-white\/90,
+html[data-theme="midnight"] .bg-white {
+  background-color: oklch(0.20 0.05 262 / 0.80) !important;
+  color: oklch(0.96 0.01 260);
+}
+html[data-theme="midnight"] .border-white\/60,
+html[data-theme="midnight"] .border-white\/50,
+html[data-theme="midnight"] .border-white\/40 {
+  border-color: oklch(0.72 0.17 255 / 0.35) !important;
+}
+html[data-theme="midnight"] h1.font-normal {
+  background: linear-gradient(180deg, oklch(0.98 0.02 260) 0%, oklch(0.78 0.14 260) 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+html[data-theme="midnight"] {
+  --chip-bg: oklch(0.22 0.06 262 / 0.85);
+  --chip-border: oklch(0.72 0.17 255 / 0.45);
+  --chip-highlight: oklch(1 0 0 / 0.08);
+  --foreground: oklch(0.94 0.02 260);
+}
+
+/* Mint: cool green surfaces, deeper text for AA contrast */
+html[data-theme="mint"] {
+  --primary: oklch(0.55 0.16 160);
+  --primary-foreground: oklch(0.98 0.02 160);
+  --ring: oklch(0.60 0.16 160);
+  --foreground: oklch(0.20 0.05 165);
+  --muted-foreground: oklch(0.42 0.06 165);
+  --glass-bg: oklch(1 0 0 / 0.72);
+  --glass-bg-strong: oklch(1 0 0 / 0.88);
+  --glass-border: oklch(0.55 0.16 160 / 0.30);
+  --glass-shadow: 0 10px 30px -12px oklch(0.40 0.14 160 / 0.30), 0 2px 6px -2px oklch(0.40 0.14 160 / 0.18);
+  --gradient-primary: linear-gradient(180deg, oklch(0.62 0.17 158), oklch(0.48 0.17 160));
+  --gradient-ink: linear-gradient(180deg, oklch(0.30 0.06 165), oklch(0.15 0.04 168));
+}
+
+/* Sunset: warm orange surfaces */
+html[data-theme="sunset"] {
+  --primary: oklch(0.65 0.19 42);
+  --primary-foreground: oklch(0.99 0.01 60);
+  --ring: oklch(0.68 0.19 42);
+  --foreground: oklch(0.22 0.06 40);
+  --muted-foreground: oklch(0.45 0.07 45);
+  --glass-bg: oklch(1 0 0 / 0.72);
+  --glass-bg-strong: oklch(1 0 0 / 0.88);
+  --glass-border: oklch(0.65 0.19 42 / 0.30);
+  --glass-shadow: 0 10px 30px -12px oklch(0.55 0.18 40 / 0.35), 0 2px 6px -2px oklch(0.55 0.18 40 / 0.20);
+  --gradient-primary: linear-gradient(180deg, oklch(0.72 0.19 55), oklch(0.58 0.20 35));
+  --gradient-ink: linear-gradient(180deg, oklch(0.32 0.08 40), oklch(0.16 0.05 40));
+}
+
+/* Violet: creative purple surfaces */
+html[data-theme="violet"] {
+  --primary: oklch(0.58 0.22 300);
+  --primary-foreground: oklch(0.99 0.01 300);
+  --ring: oklch(0.62 0.22 300);
+  --foreground: oklch(0.20 0.06 300);
+  --muted-foreground: oklch(0.44 0.08 300);
+  --glass-bg: oklch(1 0 0 / 0.72);
+  --glass-bg-strong: oklch(1 0 0 / 0.88);
+  --glass-border: oklch(0.58 0.22 300 / 0.30);
+  --glass-shadow: 0 10px 30px -12px oklch(0.40 0.18 300 / 0.35), 0 2px 6px -2px oklch(0.40 0.18 300 / 0.22);
+  --gradient-primary: linear-gradient(180deg, oklch(0.66 0.22 300), oklch(0.50 0.22 302));
+  --gradient-ink: linear-gradient(180deg, oklch(0.30 0.08 300), oklch(0.15 0.06 302));
+}
+
+/* Love: editorial rose-gold on warm ivory — quiet-luxury (Aesop/Diptyque energy) */
+html[data-theme="love"] {
+  --background: oklch(0.975 0.012 20);
+  --primary: oklch(0.42 0.14 12);              /* deep bordeaux */
+  --primary-foreground: oklch(0.985 0.008 30);
+  --ring: oklch(0.55 0.15 15);
+  --foreground: oklch(0.22 0.05 15);
+  --muted-foreground: oklch(0.46 0.05 18);
+  --glass-bg: oklch(1 0 0 / 0.70);
+  --glass-bg-strong: oklch(0.995 0.008 25 / 0.92);
+  --glass-border: oklch(0.55 0.10 18 / 0.28);
+  --glass-shadow:
+    0 20px 50px -20px oklch(0.35 0.12 15 / 0.30),
+    0 4px 14px -6px oklch(0.42 0.14 12 / 0.18);
+  --gradient-primary: linear-gradient(135deg, oklch(0.52 0.15 12), oklch(0.68 0.14 30));
+  --gradient-ink: linear-gradient(180deg, oklch(0.30 0.08 15), oklch(0.16 0.05 15));
+  --gradient-app:
+    radial-gradient(1200px 700px at 85% -10%, oklch(0.90 0.06 25 / 0.75), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, oklch(0.86 0.07 355 / 0.60), transparent 60%),
+    linear-gradient(180deg, oklch(0.985 0.010 30), oklch(0.955 0.020 20));
+}
+
+html[data-theme="love"] body {
+  background:
+    radial-gradient(1200px 700px at 85% -10%, oklch(0.90 0.06 25 / 0.75), transparent 60%),
+    radial-gradient(900px 600px at -10% 110%, oklch(0.86 0.07 355 / 0.60), transparent 60%),
+    linear-gradient(180deg, oklch(0.985 0.010 30), oklch(0.955 0.020 20));
+  background-attachment: fixed;
+}
+
+html[data-theme="love"] h1.font-normal {
+  background: linear-gradient(180deg, oklch(0.48 0.16 12) 0%, oklch(0.65 0.16 28) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Smooth theme swap */
+html[data-theme] body { transition: background 400ms ease; }
+
+
+/* Future: Iron Man arc-reactor HUD — obsidian black, molten gold & crimson, hex grid, reactor pulse */
+html[data-theme="future"] {
+  --background: oklch(0.10 0.01 40);
+  --primary: oklch(0.80 0.17 65);              /* molten gold */
+  --primary-foreground: oklch(0.10 0.01 40);
+  --ring: oklch(0.72 0.20 40);
+  --foreground: oklch(0.98 0.015 85);
+  --muted-foreground: oklch(0.90 0.04 75);
+  --glass-bg: oklch(0.16 0.02 40 / 0.62);
+  --glass-bg-strong: oklch(0.12 0.02 40 / 0.88);
+  --glass-border: oklch(0.72 0.20 40 / 0.40);
+  --glass-shadow:
+    inset 0 1px 0 oklch(0.85 0.15 70 / 0.20),
+    0 0 0 1px oklch(0.72 0.20 40 / 0.20),
+    0 22px 60px -20px oklch(0.55 0.22 35 / 0.55),
+    0 0 40px -8px oklch(0.80 0.17 65 / 0.28);
+  --gradient-primary: linear-gradient(135deg, oklch(0.82 0.18 75), oklch(0.62 0.22 30));
+  --gradient-ink: linear-gradient(180deg, oklch(0.92 0.10 80), oklch(0.68 0.20 40));
+  --gradient-app:
+    radial-gradient(1400px 800px at 50% -20%, oklch(0.55 0.22 40 / 0.35), transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, oklch(0.50 0.22 30 / 0.28), transparent 60%),
+    linear-gradient(180deg, oklch(0.08 0.01 40), oklch(0.05 0.005 30));
+}
+
+html[data-theme="future"] body {
+  background-color: oklch(0.05 0.005 30);
+  /* Hexagonal HUD lattice + molten aurora */
+  background-image:
+    radial-gradient(circle at 50% 0%, oklch(0.65 0.22 40 / 0.28), transparent 55%),
+    radial-gradient(circle at 100% 100%, oklch(0.55 0.22 30 / 0.22), transparent 55%),
+    radial-gradient(circle at 8% 12%, oklch(0.72 0.20 40 / 0.55) 0.6px, transparent 1.2px),
+    radial-gradient(circle at 24% 12%, oklch(0.72 0.20 40 / 0.35) 0.6px, transparent 1.2px),
+    linear-gradient(60deg,  transparent 47.5%, oklch(0.72 0.20 40 / 0.08) 47.5% 52.5%, transparent 52.5%),
+    linear-gradient(-60deg, transparent 47.5%, oklch(0.72 0.20 40 / 0.08) 47.5% 52.5%, transparent 52.5%),
+    linear-gradient(180deg, oklch(0.08 0.01 40), oklch(0.04 0.005 30));
+  background-size: auto, auto, 36px 36px, 36px 36px, 36px 62px, 36px 62px, auto;
+  background-attachment: fixed;
+  color: oklch(0.96 0.02 80);
+  font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+}
+
+/* Body font stays mono only on chips/labels — restore readable sans for prose */
+html[data-theme="future"] p,
+html[data-theme="future"] li,
+html[data-theme="future"] td,
+html[data-theme="future"] textarea,
+html[data-theme="future"] input {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Reactor pulse — a slow rotating conic glow behind everything */
+html[data-theme="future"] body::before {
+  content: "";
+  position: fixed;
+  top: 50%; left: 50%;
+  width: 140vmax; height: 140vmax;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    oklch(0.55 0.18 40 / 0.05) 30deg,
+    transparent 90deg,
+    oklch(0.45 0.18 25 / 0.04) 180deg,
+    transparent 240deg,
+    oklch(0.60 0.15 65 / 0.05) 330deg,
+    transparent 360deg
+  );
+  animation: futureReactorSpin 60s linear infinite;
+  filter: blur(90px);
+  opacity: 0.45;
+}
+
+/* Faint scanline for CRT/HUD feel */
+html[data-theme="future"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, oklch(0.80 0.17 65 / 0.028) 2px 3px),
+    radial-gradient(ellipse at center, transparent 55%, oklch(0 0 0 / 0.55) 100%);
+  mix-blend-mode: normal;
+}
+
+@keyframes futureReactorSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Headings — crisp chrome, subtle amber edge (no heavy glow blur) */
+html[data-theme="future"] h1,
+html[data-theme="future"] h2,
+html[data-theme="future"] h3 {
+  letter-spacing: 0.04em;
+  font-family: "Orbitron", "Rajdhani", "JetBrains Mono", ui-monospace, sans-serif;
+  color: oklch(0.98 0.02 85);
+  text-shadow: 0 0 1px oklch(0.85 0.16 55 / 0.55);
+}
+html[data-theme="future"] h1.font-normal {
+  background: linear-gradient(180deg,
+    oklch(0.98 0.04 85) 0%,
+    oklch(0.88 0.14 65) 55%,
+    oklch(0.72 0.20 40) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 1px 0 oklch(0.40 0.15 30 / 0.35));
+}
+
+/* Inputs — legible text and placeholder on carbon panels */
+html[data-theme="future"] input,
+html[data-theme="future"] textarea,
+html[data-theme="future"] select {
+  color: oklch(0.98 0.015 85);
+}
+html[data-theme="future"] input::placeholder,
+html[data-theme="future"] textarea::placeholder {
+  color: oklch(0.78 0.04 70 / 0.85);
+}
+
+/* Glass panels — carbon-fiber composite with amber edge glow */
+html[data-theme="future"] .glass-card,
+html[data-theme="future"] .glass-chip {
+  background:
+    linear-gradient(135deg, oklch(0.12 0.015 40 / 0.94), oklch(0.08 0.008 30 / 0.92)),
+    repeating-linear-gradient(45deg, oklch(0.20 0.02 40 / 0.08) 0 2px, transparent 2px 4px);
+  border: 1px solid oklch(0.72 0.20 40 / 0.40);
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.16 55 / 0.25),
+    inset 0 0 0 1px oklch(0.72 0.20 40 / 0.10),
+    0 22px 44px -18px oklch(0.30 0.20 35 / 0.60),
+    0 0 26px -8px oklch(0.80 0.17 65 / 0.32);
+  backdrop-filter: blur(14px) saturate(150%);
+  position: relative;
+}
+html[data-theme="future"] .glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, oklch(0.85 0.16 65 / 0.6), transparent 40%, oklch(0.60 0.22 25 / 0.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.7;
+}
+html[data-theme="future"] .glass-card:hover {
+  border-color: oklch(0.80 0.19 55 / 0.65);
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.15 70 / 0.35),
+    0 26px 55px -18px oklch(0.35 0.22 35 / 0.70),
+    0 0 40px -6px oklch(0.80 0.18 55 / 0.45);
+}
+
+/* Buttons — molten metal */
+html[data-theme="future"] button.bg-primary,
+html[data-theme="future"] .btn-primary {
+  background: linear-gradient(180deg, oklch(0.86 0.17 75) 0%, oklch(0.68 0.22 40) 55%, oklch(0.52 0.22 28) 100%);
+  color: oklch(0.10 0.01 30);
+  border: 1px solid oklch(0.88 0.14 70 / 0.7);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 0.55),
+    inset 0 -1px 0 oklch(0.30 0.15 25 / 0.5),
+    0 10px 28px -8px oklch(0.55 0.22 35 / 0.70),
+    0 0 22px -4px oklch(0.80 0.17 55 / 0.55);
+  text-shadow: 0 1px 0 oklch(1 0 0 / 0.35);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Focus ring — amber HUD lock */
+html[data-theme="future"] *:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px oklch(0.10 0.01 40),
+    0 0 0 4px oklch(0.80 0.19 55 / 0.9),
+    0 0 26px oklch(0.72 0.20 40 / 0.65);
+}
+
+/* Keep content above the reactor/scan layers — only #root, so nested
+   sections/headers don't spawn stacking contexts that trap dropdowns */
+html[data-theme="future"] #root {
+  position: relative;
+  z-index: 2;
+}
+html[data-theme="future"] .theme-switcher-panel {
+  z-index: 9999 !important;
+}
+
+
+
+
+
+/* Comics: pop-art comic book — bold yellow surfaces, red primary, halftone dots */
+html[data-theme="comics"] {
+  --primary: oklch(0.62 0.24 25);            /* comic red */
+  --primary-foreground: oklch(0.99 0.01 90);
+  --ring: oklch(0.62 0.24 25);
+  --foreground: oklch(0.14 0.02 60);         /* near-black ink */
+  --muted-foreground: oklch(0.30 0.04 60);
+  --glass-bg: oklch(0.98 0.05 95 / 0.92);    /* creamy paper */
+  --glass-bg-strong: oklch(0.99 0.04 95 / 0.98);
+  --glass-border: oklch(0.14 0.02 60 / 0.85); /* thick black outline */
+  --glass-shadow: 4px 4px 0 0 oklch(0.14 0.02 60), 8px 8px 0 0 oklch(0.62 0.24 25 / 0.35);
+  --gradient-primary: linear-gradient(180deg, oklch(0.72 0.22 55), oklch(0.60 0.24 25));
+  --gradient-ink: linear-gradient(180deg, oklch(0.20 0.03 60), oklch(0.10 0.02 60));
+}
+html[data-theme="comics"] body {
+  background-color: oklch(0.94 0.10 95);
+  background-image:
+    radial-gradient(oklch(0.14 0.02 60 / 0.18) 1.5px, transparent 1.6px),
+    radial-gradient(oklch(0.62 0.24 25 / 0.10) 1.5px, transparent 1.6px);
+  background-size: 14px 14px, 14px 14px;
+  background-position: 0 0, 7px 7px;
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+html[data-theme="comics"] h1,
+html[data-theme="comics"] h2,
+html[data-theme="comics"] h3 {
+  font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", "Comic Neue", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 1.5px 1.5px 0 oklch(0.99 0.01 90), 2.5px 2.5px 0 oklch(0.14 0.02 60);
+}
+html[data-theme="comics"] button,
+html[data-theme="comics"] .glass-chip,
+html[data-theme="comics"] .rounded-lg,
+html[data-theme="comics"] .rounded-xl,
+html[data-theme="comics"] .rounded-2xl {
+  border-color: oklch(0.14 0.02 60) !important;
+}
+
+/* ---------- Dark-theme text legibility ----------
+ * Many buttons/chips hard-code dark text (text-slate-*, text-gray-*, text-black)
+ * on white backgrounds. When we retint the white surface to dark, those texts
+ * become invisible. Flip them to light in dark themes.
+ */
+html[data-theme="midnight"] .text-slate-900,
+html[data-theme="midnight"] .text-slate-800,
+html[data-theme="midnight"] .text-slate-700,
+html[data-theme="midnight"] .text-slate-600,
+html[data-theme="midnight"] .text-gray-900,
+html[data-theme="midnight"] .text-gray-800,
+html[data-theme="midnight"] .text-gray-700,
+html[data-theme="midnight"] .text-gray-600,
+html[data-theme="midnight"] .text-neutral-900,
+html[data-theme="midnight"] .text-neutral-800,
+html[data-theme="midnight"] .text-neutral-700,
+html[data-theme="midnight"] .text-zinc-900,
+html[data-theme="midnight"] .text-zinc-800,
+html[data-theme="midnight"] .text-zinc-700,
+html[data-theme="midnight"] .text-black { color: oklch(0.94 0.02 260) !important; }
+html[data-theme="midnight"] .text-slate-500,
+html[data-theme="midnight"] .text-gray-500,
+html[data-theme="midnight"] .text-neutral-500,
+html[data-theme="midnight"] .text-zinc-500,
+html[data-theme="midnight"] .text-slate-400,
+html[data-theme="midnight"] .text-gray-400 { color: oklch(0.78 0.03 260) !important; }
+
+html[data-theme="neon"] .text-slate-900,
+html[data-theme="neon"] .text-slate-800,
+html[data-theme="neon"] .text-slate-700,
+html[data-theme="neon"] .text-slate-600,
+html[data-theme="neon"] .text-gray-900,
+html[data-theme="neon"] .text-gray-800,
+html[data-theme="neon"] .text-gray-700,
+html[data-theme="neon"] .text-gray-600,
+html[data-theme="neon"] .text-neutral-900,
+html[data-theme="neon"] .text-neutral-800,
+html[data-theme="neon"] .text-neutral-700,
+html[data-theme="neon"] .text-zinc-900,
+html[data-theme="neon"] .text-zinc-800,
+html[data-theme="neon"] .text-zinc-700,
+html[data-theme="neon"] .text-black { color: oklch(0.96 0.03 200) !important; }
+html[data-theme="neon"] .text-slate-500,
+html[data-theme="neon"] .text-gray-500,
+html[data-theme="neon"] .text-neutral-500,
+html[data-theme="neon"] .text-slate-400,
+html[data-theme="neon"] .text-gray-400 { color: oklch(0.75 0.06 200) !important; }
+
+html[data-theme="aurora"] .text-slate-900,
+html[data-theme="aurora"] .text-slate-800,
+html[data-theme="aurora"] .text-slate-700,
+html[data-theme="aurora"] .text-slate-600,
+html[data-theme="aurora"] .text-gray-900,
+html[data-theme="aurora"] .text-gray-800,
+html[data-theme="aurora"] .text-gray-700,
+html[data-theme="aurora"] .text-gray-600,
+html[data-theme="aurora"] .text-neutral-900,
+html[data-theme="aurora"] .text-neutral-800,
+html[data-theme="aurora"] .text-neutral-700,
+html[data-theme="aurora"] .text-black { color: oklch(0.95 0.03 200) !important; }
+html[data-theme="aurora"] .text-slate-500,
+html[data-theme="aurora"] .text-gray-500,
+html[data-theme="aurora"] .text-slate-400,
+html[data-theme="aurora"] .text-gray-400 { color: oklch(0.72 0.05 220) !important; }
+
+html[data-theme="obsidian"] .text-slate-900,
+html[data-theme="obsidian"] .text-slate-800,
+html[data-theme="obsidian"] .text-slate-700,
+html[data-theme="obsidian"] .text-slate-600,
+html[data-theme="obsidian"] .text-gray-900,
+html[data-theme="obsidian"] .text-gray-800,
+html[data-theme="obsidian"] .text-gray-700,
+html[data-theme="obsidian"] .text-gray-600,
+html[data-theme="obsidian"] .text-neutral-900,
+html[data-theme="obsidian"] .text-neutral-800,
+html[data-theme="obsidian"] .text-neutral-700,
+html[data-theme="obsidian"] .text-black { color: oklch(0.94 0.04 82) !important; }
+html[data-theme="obsidian"] .text-slate-500,
+html[data-theme="obsidian"] .text-gray-500,
+html[data-theme="obsidian"] .text-slate-400,
+html[data-theme="obsidian"] .text-gray-400 { color: oklch(0.72 0.06 82) !important; }
+
+/* Marco style — deep navy w/ magenta radial glow + orange accents */
+html[data-theme="marco"] .text-slate-900,
+html[data-theme="marco"] .text-slate-800,
+html[data-theme="marco"] .text-slate-700,
+html[data-theme="marco"] .text-slate-600,
+html[data-theme="marco"] .text-gray-900,
+html[data-theme="marco"] .text-gray-800,
+html[data-theme="marco"] .text-gray-700,
+html[data-theme="marco"] .text-gray-600,
+html[data-theme="marco"] .text-neutral-900,
+html[data-theme="marco"] .text-neutral-800,
+html[data-theme="marco"] .text-neutral-700,
+html[data-theme="marco"] .text-zinc-900,
+html[data-theme="marco"] .text-zinc-800,
+html[data-theme="marco"] .text-zinc-700,
+html[data-theme="marco"] .text-black { color: oklch(0.96 0.02 250) !important; }
+html[data-theme="marco"] .text-slate-500,
+html[data-theme="marco"] .text-gray-500,
+html[data-theme="marco"] .text-neutral-500,
+html[data-theme="marco"] .text-slate-400,
+html[data-theme="marco"] .text-gray-400 { color: oklch(0.78 0.05 250) !important; }
+
+/* Extend white-surface retint to arbitrary bg-white/[0.NN] variants used in code */
+html[data-theme="midnight"] [class*="bg-white/"],
+html[data-theme="neon"] [class*="bg-white/"],
+html[data-theme="aurora"] [class*="bg-white/"],
+html[data-theme="obsidian"] [class*="bg-white/"],
+html[data-theme="marco"] [class*="bg-white/"] {
+  background-color: var(--glass-bg-strong) !important;
+}
+
+/* Retint light-tone accent surfaces (blue-50, amber-50, red-50 etc.) on dark themes
+ * to keep contrast without changing color meaning. */
+html[data-theme="midnight"] .bg-blue-50,
+html[data-theme="neon"] .bg-blue-50,
+html[data-theme="aurora"] .bg-blue-50,
+html[data-theme="obsidian"] .bg-blue-50,
+html[data-theme="marco"] .bg-blue-50 { background-color: oklch(0.28 0.10 255 / 0.55) !important; color: oklch(0.94 0.03 240) !important; }
+html[data-theme="midnight"] .bg-red-50,
+html[data-theme="neon"] .bg-red-50,
+html[data-theme="aurora"] .bg-red-50,
+html[data-theme="obsidian"] .bg-red-50,
+html[data-theme="marco"] .bg-red-50 { background-color: oklch(0.35 0.14 25 / 0.45) !important; color: oklch(0.96 0.05 25) !important; }
+html[data-theme="midnight"] .bg-amber-50,
+html[data-theme="neon"] .bg-amber-50,
+html[data-theme="aurora"] .bg-amber-50,
+html[data-theme="obsidian"] .bg-amber-50,
+html[data-theme="marco"] .bg-amber-50 { background-color: oklch(0.40 0.14 75 / 0.45) !important; color: oklch(0.96 0.06 82) !important; }
+html[data-theme="midnight"] .bg-emerald-50,
+html[data-theme="neon"] .bg-emerald-50,
+html[data-theme="aurora"] .bg-emerald-50,
+html[data-theme="obsidian"] .bg-emerald-50,
+html[data-theme="marco"] .bg-emerald-50 { background-color: oklch(0.36 0.14 160 / 0.45) !important; color: oklch(0.94 0.06 160) !important; }
+html[data-theme="midnight"] .text-red-900,
+html[data-theme="neon"] .text-red-900,
+html[data-theme="aurora"] .text-red-900,
+html[data-theme="obsidian"] .text-red-900,
+html[data-theme="marco"] .text-red-900 { color: oklch(0.90 0.10 25) !important; }
+html[data-theme="midnight"] .text-amber-900,
+html[data-theme="neon"] .text-amber-900,
+html[data-theme="aurora"] .text-amber-900,
+html[data-theme="obsidian"] .text-amber-900,
+html[data-theme="marco"] .text-amber-900 { color: oklch(0.92 0.08 80) !important; }
+
+/* ========== PRO / ADMIN-ONLY THEMES ========== */
+
+/* Neon Noir — cyberpunk cyan/magenta on near-black */
+html[data-theme="neon"] {
+  --gradient-app:
+    radial-gradient(1000px 500px at 10% -10%, oklch(0.55 0.25 200 / 0.35), transparent 60%),
+    radial-gradient(900px 500px at 100% 10%, oklch(0.60 0.30 330 / 0.30), transparent 55%),
+    radial-gradient(700px 400px at 50% 110%, oklch(0.55 0.22 280 / 0.30), transparent 60%),
+    linear-gradient(180deg, oklch(0.08 0.03 265), oklch(0.05 0.02 265));
+  --primary: oklch(0.82 0.20 200);
+  --primary-foreground: oklch(0.08 0.03 265);
+  --ring: oklch(0.82 0.20 200);
+  --foreground: oklch(0.96 0.02 200);
+  --muted-foreground: oklch(0.78 0.05 220);
+  --glass-bg: oklch(0.14 0.05 265 / 0.72);
+  --glass-bg-strong: oklch(0.12 0.05 265 / 0.88);
+  --glass-border: oklch(0.82 0.20 200 / 0.40);
+  --glass-shadow:
+    0 0 24px -6px oklch(0.60 0.28 200 / 0.55),
+    0 0 40px -12px oklch(0.60 0.30 330 / 0.35),
+    0 10px 30px -12px oklch(0 0 0 / 0.7);
+  --glass-highlight: inset 0 1px 0 oklch(0.82 0.20 200 / 0.25), inset 0 -1px 0 oklch(0 0 0 / 0.4);
+  --gradient-ink: linear-gradient(180deg, oklch(0.98 0.05 200), oklch(0.75 0.20 330));
+  --gradient-primary: linear-gradient(135deg, oklch(0.70 0.24 200), oklch(0.60 0.28 330));
+}
+html[data-theme="neon"] body,
+html[data-theme="neon"] .text-primary\/80 { color: oklch(0.94 0.03 200); }
+html[data-theme="neon"] .text-muted-foreground { color: oklch(0.72 0.06 220); }
+html[data-theme="neon"] .bg-white\/55,
+html[data-theme="neon"] .bg-white\/60,
+html[data-theme="neon"] .bg-white\/70,
+html[data-theme="neon"] .bg-white\/80,
+html[data-theme="neon"] .bg-white\/90,
+html[data-theme="neon"] .bg-white {
+  background-color: oklch(0.12 0.05 265 / 0.85) !important;
+  color: oklch(0.96 0.02 200);
+}
+html[data-theme="neon"] .border-white\/60,
+html[data-theme="neon"] .border-white\/50,
+html[data-theme="neon"] .border-white\/40 {
+  border-color: oklch(0.82 0.20 200 / 0.45) !important;
+}
+html[data-theme="neon"] h1.font-normal {
+  background: linear-gradient(90deg, oklch(0.85 0.22 200), oklch(0.70 0.28 330));
+  background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 24px oklch(0.60 0.28 200 / 0.35);
+}
+html[data-theme="neon"] {
+  --chip-bg: oklch(0.14 0.05 265 / 0.85);
+  --chip-border: oklch(0.82 0.20 200 / 0.55);
+  --chip-highlight: oklch(0.82 0.20 200 / 0.20);
+}
+
+/* Aurora — deep midnight with mint/purple aurora glows */
+html[data-theme="aurora"] {
+  --gradient-app:
+    radial-gradient(1200px 600px at 5% -5%, oklch(0.62 0.18 160 / 0.35), transparent 60%),
+    radial-gradient(1000px 550px at 100% 20%, oklch(0.60 0.20 300 / 0.35), transparent 55%),
+    radial-gradient(800px 500px at 50% 115%, oklch(0.55 0.16 220 / 0.35), transparent 60%),
+    linear-gradient(180deg, oklch(0.13 0.05 240), oklch(0.09 0.04 245));
+  --primary: oklch(0.78 0.16 165);
+  --primary-foreground: oklch(0.10 0.04 240);
+  --ring: oklch(0.78 0.16 165);
+  --foreground: oklch(0.96 0.02 200);
+  --muted-foreground: oklch(0.76 0.05 220);
+  --glass-bg: oklch(0.18 0.05 240 / 0.68);
+  --glass-bg-strong: oklch(0.16 0.05 240 / 0.85);
+  --glass-border: oklch(0.78 0.16 165 / 0.30);
+  --glass-shadow:
+    0 0 30px -8px oklch(0.62 0.18 160 / 0.30),
+    0 10px 30px -12px oklch(0 0 0 / 0.55);
+  --glass-highlight: inset 0 1px 0 oklch(1 0 0 / 0.10), inset 0 -1px 0 oklch(0 0 0 / 0.3);
+  --gradient-ink: linear-gradient(180deg, oklch(0.96 0.03 165), oklch(0.78 0.14 300));
+  --gradient-primary: linear-gradient(135deg, oklch(0.78 0.16 165), oklch(0.68 0.20 300));
+}
+html[data-theme="aurora"] body { color: oklch(0.94 0.02 200); }
+html[data-theme="aurora"] .text-muted-foreground { color: oklch(0.72 0.05 220); }
+html[data-theme="aurora"] .bg-white\/55,
+html[data-theme="aurora"] .bg-white\/60,
+html[data-theme="aurora"] .bg-white\/70,
+html[data-theme="aurora"] .bg-white\/80,
+html[data-theme="aurora"] .bg-white\/90,
+html[data-theme="aurora"] .bg-white {
+  background-color: oklch(0.16 0.05 240 / 0.82) !important;
+  color: oklch(0.96 0.02 200);
+}
+html[data-theme="aurora"] .border-white\/60,
+html[data-theme="aurora"] .border-white\/50,
+html[data-theme="aurora"] .border-white\/40 {
+  border-color: oklch(0.78 0.16 165 / 0.35) !important;
+}
+html[data-theme="aurora"] h1.font-normal {
+  background: linear-gradient(90deg, oklch(0.85 0.16 165), oklch(0.75 0.20 300));
+  background-clip: text; -webkit-text-fill-color: transparent;
+}
+html[data-theme="aurora"] {
+  --chip-bg: oklch(0.18 0.05 240 / 0.85);
+  --chip-border: oklch(0.78 0.16 165 / 0.45);
+  --chip-highlight: oklch(1 0 0 / 0.10);
+}
+
+/* Platinum — light silver, editorial minimal */
+html[data-theme="platinum"] {
+  --gradient-app:
+    radial-gradient(1200px 600px at 10% -10%, oklch(0.95 0.01 250 / 0.9), transparent 60%),
+    radial-gradient(900px 500px at 100% 5%, oklch(0.88 0.01 250 / 0.7), transparent 55%),
+    radial-gradient(700px 400px at 50% 110%, oklch(0.82 0.02 250 / 0.35), transparent 60%),
+    linear-gradient(180deg, oklch(0.97 0.005 250), oklch(0.92 0.008 250));
+  --primary: oklch(0.32 0.03 250);
+  --primary-foreground: oklch(0.98 0.005 250);
+  --ring: oklch(0.55 0.03 250);
+  --foreground: oklch(0.18 0.02 250);
+  --muted-foreground: oklch(0.45 0.02 250);
+  --glass-bg: oklch(1 0 0 / 0.65);
+  --glass-bg-strong: oklch(1 0 0 / 0.85);
+  --glass-border: oklch(0.75 0.01 250 / 0.55);
+  --glass-shadow: 0 10px 30px -12px oklch(0.30 0.02 250 / 0.20), 0 2px 6px -2px oklch(0.30 0.02 250 / 0.12);
+  --gradient-primary: linear-gradient(180deg, oklch(0.42 0.03 250), oklch(0.25 0.03 250));
+  --gradient-ink: linear-gradient(180deg, oklch(0.30 0.02 250), oklch(0.14 0.02 250));
+}
+
+/* Obsidian Gold — black + luxe gold */
+html[data-theme="obsidian"] {
+  --gradient-app:
+    radial-gradient(1000px 500px at 10% -10%, oklch(0.35 0.08 80 / 0.35), transparent 60%),
+    radial-gradient(900px 500px at 100% 10%, oklch(0.30 0.10 70 / 0.30), transparent 55%),
+    radial-gradient(700px 400px at 50% 115%, oklch(0.25 0.06 80 / 0.30), transparent 60%),
+    linear-gradient(180deg, oklch(0.08 0.01 80), oklch(0.05 0.005 80));
+  --primary: oklch(0.78 0.13 82);
+  --primary-foreground: oklch(0.08 0.01 80);
+  --ring: oklch(0.78 0.13 82);
+  --foreground: oklch(0.96 0.02 80);
+  --muted-foreground: oklch(0.75 0.05 82);
+  --glass-bg: oklch(0.12 0.02 80 / 0.75);
+  --glass-bg-strong: oklch(0.10 0.02 80 / 0.90);
+  --glass-border: oklch(0.78 0.13 82 / 0.35);
+  --glass-shadow:
+    0 0 28px -8px oklch(0.65 0.14 82 / 0.35),
+    0 10px 30px -12px oklch(0 0 0 / 0.70);
+  --glass-highlight: inset 0 1px 0 oklch(0.78 0.13 82 / 0.20), inset 0 -1px 0 oklch(0 0 0 / 0.4);
+  --gradient-ink: linear-gradient(180deg, oklch(0.95 0.05 82), oklch(0.75 0.14 80));
+  --gradient-primary: linear-gradient(180deg, oklch(0.82 0.14 82), oklch(0.60 0.14 78));
+}
+html[data-theme="obsidian"] body { color: oklch(0.94 0.03 80); }
+html[data-theme="obsidian"] .text-muted-foreground { color: oklch(0.72 0.05 82); }
+html[data-theme="obsidian"] .bg-white\/55,
+html[data-theme="obsidian"] .bg-white\/60,
+html[data-theme="obsidian"] .bg-white\/70,
+html[data-theme="obsidian"] .bg-white\/80,
+html[data-theme="obsidian"] .bg-white\/90,
+html[data-theme="obsidian"] .bg-white {
+  background-color: oklch(0.10 0.02 80 / 0.85) !important;
+  color: oklch(0.96 0.03 80);
+}
+html[data-theme="obsidian"] .border-white\/60,
+html[data-theme="obsidian"] .border-white\/50,
+html[data-theme="obsidian"] .border-white\/40 {
+  border-color: oklch(0.78 0.13 82 / 0.45) !important;
+}
+html[data-theme="obsidian"] h1.font-normal {
+  background: linear-gradient(180deg, oklch(0.92 0.10 82), oklch(0.70 0.15 78));
+  background-clip: text; -webkit-text-fill-color: transparent;
+  letter-spacing: 0.01em;
+}
+html[data-theme="obsidian"] {
+  --chip-bg: oklch(0.12 0.02 80 / 0.85);
+  --chip-border: oklch(0.78 0.13 82 / 0.55);
+  --chip-highlight: oklch(0.78 0.13 82 / 0.18);
+}
+
+/* ============= Marco Style — deep navy + magenta glow + neon blue glass ============= */
+html[data-theme="marco"] {
+  --gradient-app:
+    linear-gradient(oklch(0.10 0.08 265 / 0.10), oklch(0.08 0.07 268 / 0.20)),
+    url("/__l5e/assets-v1/85232a3a-4d61-402f-ac81-f05e52a9ef73/marco-bg.png"),
+    linear-gradient(180deg, oklch(0.10 0.08 265) 0%, oklch(0.08 0.07 268) 100%);
+  --primary: oklch(0.68 0.22 258);
+  --primary-foreground: oklch(0.98 0.02 260);
+  --ring: oklch(0.72 0.22 258);
+  --foreground: oklch(0.96 0.02 250);
+  --muted-foreground: oklch(0.78 0.05 250);
+  --glass-bg: oklch(0.20 0.10 262 / 0.25);
+  --glass-bg-strong: oklch(0.18 0.10 262 / 0.35);
+  --glass-border: oklch(0.70 0.22 258 / 0.45);
+  --glass-shadow:
+    0 0 30px -6px oklch(0.55 0.28 300 / 0.35),
+    0 0 60px -12px oklch(0.60 0.24 260 / 0.35),
+    0 14px 40px -14px oklch(0 0 0 / 0.75);
+  --glass-highlight:
+    inset 0 1px 0 oklch(0.85 0.15 250 / 0.35),
+    inset 0 -1px 0 oklch(0 0 0 / 0.35);
+  --gradient-ink: linear-gradient(180deg, oklch(0.98 0.03 250) 0%, oklch(0.78 0.18 258) 100%);
+  --gradient-primary: linear-gradient(180deg, oklch(0.72 0.22 258), oklch(0.52 0.24 260));
+  --chip-bg: oklch(0.22 0.10 262 / 0.75);
+  --chip-border: oklch(0.72 0.22 258 / 0.55);
+  --chip-highlight: oklch(0.80 0.20 258 / 0.20);
+}
+html[data-theme="marco"] body { color: oklch(0.96 0.02 250); }
+html[data-theme="marco"] body {
+  background: transparent !important;
+  min-height: 100vh;
+}
+html[data-theme="marco"] {
+  background: oklch(0.08 0.07 268) !important;
+  min-height: 100vh;
+}
+/* Ensure the app-bg wrapper renders the wave as a single cover image (marco only) */
+html[data-theme="marco"] .app-bg {
+  background:
+    linear-gradient(oklch(0.10 0.08 265 / 0.10), oklch(0.08 0.07 268 / 0.20)),
+    url("/__l5e/assets-v1/85232a3a-4d61-402f-ac81-f05e52a9ef73/marco-bg.png"),
+    oklch(0.08 0.07 268) !important;
+  background-size: auto, cover, auto !important;
+  background-position: center, center, center !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-attachment: fixed, fixed, fixed !important;
+}
+
+/* Decorative background details so glass transparency reads through */
+html[data-theme="marco"] body { position: relative; }
+html[data-theme="marco"] body::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  top: 0 !important; left: 0 !important;
+  width: 100vw !important; height: 100vh !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-image: url("/__l5e/assets-v1/85232a3a-4d61-402f-ac81-f05e52a9ef73/marco-bg.png") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+html[data-theme="marco"] body::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(180deg, oklch(0.10 0.08 265 / 0.08), oklch(0.08 0.07 268 / 0.18)) !important;
+}
+html[data-theme="marco"] #root,
+html[data-theme="marco"] main { position: relative; z-index: 1; }
+
+html[data-theme="marco"] .text-muted-foreground { color: oklch(0.78 0.05 250); }
+html[data-theme="marco"] .bg-white\/55,
+html[data-theme="marco"] .bg-white\/60,
+html[data-theme="marco"] .bg-white\/70,
+html[data-theme="marco"] .bg-white\/80,
+html[data-theme="marco"] .bg-white\/90,
+html[data-theme="marco"] .bg-white {
+  background-color: oklch(0.18 0.10 262 / 0.35) !important;
+  color: oklch(0.96 0.02 250);
+}
+html[data-theme="marco"] .border-white\/60,
+html[data-theme="marco"] .border-white\/50,
+html[data-theme="marco"] .border-white\/40 {
+  border-color: oklch(0.72 0.22 258 / 0.45) !important;
+}
+html[data-theme="marco"] h1.font-normal {
+  background: linear-gradient(180deg, oklch(0.98 0.03 250) 0%, oklch(0.72 0.22 260) 60%, oklch(0.58 0.26 300) 100%);
+  background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 40px oklch(0.60 0.28 280 / 0.45);
+  letter-spacing: 0.01em;
+}
+/* Orange logout / warm accent buttons keep their color but pick up the glow */
+html[data-theme="marco"] .bg-red-500,
+html[data-theme="marco"] .bg-red-600,
+html[data-theme="marco"] [class*="from-red-"],
+html[data-theme="marco"] [class*="to-red-"] {
+  box-shadow: 0 0 22px -4px oklch(0.70 0.22 40 / 0.55), 0 8px 20px -8px oklch(0 0 0 / 0.6);
+}
+/* Readability boost on translucent rows / inputs used in Setup + modals */
+html[data-theme="marco"] input,
+html[data-theme="marco"] textarea,
+html[data-theme="marco"] select {
+  color: oklch(0.97 0.02 250) !important;
+  background-color: oklch(0.22 0.10 262 / 0.65) !important;
+  border-color: oklch(0.72 0.22 258 / 0.45) !important;
+}
+html[data-theme="marco"] input::placeholder,
+html[data-theme="marco"] textarea::placeholder {
+  color: oklch(0.82 0.08 258 / 0.75) !important;
+}
+/* Faded low-opacity white surfaces used for sub-rows (bg-white/30, /40, /20) */
+html[data-theme="marco"] .bg-white\/10,
+html[data-theme="marco"] .bg-white\/20,
+html[data-theme="marco"] .bg-white\/30,
+html[data-theme="marco"] .bg-white\/40,
+html[data-theme="marco"] .bg-white\/50 {
+  background-color: oklch(0.24 0.10 262 / 0.70) !important;
+  color: oklch(0.96 0.02 250) !important;
+}
+/* Slate/blue text used in day rows (text-slate-500/600/700 etc) already handled;
+ * also brighten primary + muted variants that appear as row labels. */
+html[data-theme="marco"] .text-primary\/60,
+html[data-theme="marco"] .text-primary\/70,
+html[data-theme="marco"] .text-primary\/80 { color: oklch(0.88 0.14 258) !important; }
+html[data-theme="marco"] .text-foreground\/60,
+html[data-theme="marco"] .text-foreground\/70,
+html[data-theme="marco"] .text-foreground\/80 { color: oklch(0.94 0.03 250) !important; }
+/* Setup tab day rows use bg-background + border currentColor — make them
+ * legible glass rows in Marco theme */
+html[data-theme="marco"] .bg-background {
+  background-color: oklch(0.22 0.10 262 / 0.55) !important;
+  color: oklch(0.96 0.02 250) !important;
+  border-color: oklch(0.72 0.22 258 / 0.35) !important;
+}
+html[data-theme="marco"] .placeholder\:text-muted-foreground\/50::placeholder,
+html[data-theme="marco"] input::placeholder {
+  color: oklch(0.85 0.10 258 / 0.65) !important;
+}
+
+/* ============= MARCO STYLE — precise reference match ============= */
+/* Every chip / small button / row pill → pill-shaped with neon-blue glow border */
+html[data-theme="marco"] .glass-chip,
+html[data-theme="marco"] .btn-glossy,
+html[data-theme="marco"] .btn-glossy-red,
+html[data-theme="marco"] .btn-glossy-ink,
+html[data-theme="marco"] .btn-glossy-green,
+html[data-theme="marco"] button.rounded-lg,
+html[data-theme="marco"] button.rounded-md,
+html[data-theme="marco"] button.rounded-xl,
+html[data-theme="marco"] a.rounded-lg,
+html[data-theme="marco"] a.rounded-md {
+  border-radius: 9999px !important;
+}
+
+/* Cards & panels: brighter blue border + double-layer neon glow */
+html[data-theme="marco"] .glass-card,
+html[data-theme="marco"] .glass-panel {
+  border-radius: 24px !important;
+  border: 1.5px solid oklch(0.72 0.22 258 / 0.55) !important;
+  background:
+    linear-gradient(180deg, oklch(0.22 0.12 262 / 0.55), oklch(0.16 0.10 265 / 0.72)) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.15 258 / 0.35),
+    inset 0 0 40px oklch(0.55 0.22 258 / 0.18),
+    0 0 24px -4px oklch(0.60 0.24 265 / 0.35),
+    0 20px 40px -18px oklch(0 0 0 / 0.75) !important;
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+/* Neutral (default) chip — dark-navy pill with soft cyan border glow */
+html[data-theme="marco"] .glass-chip {
+  background: linear-gradient(180deg, oklch(0.24 0.11 262 / 0.85), oklch(0.16 0.09 265 / 0.90)) !important;
+  border: 1.5px solid oklch(0.72 0.22 258 / 0.55) !important;
+  color: oklch(0.98 0.02 250) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.18 258 / 0.35),
+    0 0 14px -2px oklch(0.60 0.24 260 / 0.35),
+    0 4px 10px -4px oklch(0 0 0 / 0.55) !important;
+}
+html[data-theme="marco"] .glass-chip:hover {
+  filter: brightness(1.15) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.18 258 / 0.5),
+    0 0 24px -2px oklch(0.65 0.26 260 / 0.55),
+    0 8px 18px -6px oklch(0 0 0 / 0.6) !important;
+}
+
+/* Primary blue glossy pill — translucent navy glass with cyan glow (never solid) */
+html[data-theme="marco"] .btn-glossy {
+  background: linear-gradient(180deg, oklch(0.32 0.16 262 / 0.55), oklch(0.20 0.12 265 / 0.70)) !important;
+  border: 1.5px solid oklch(0.78 0.22 258 / 0.75) !important;
+  color: oklch(0.98 0.03 250) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.18 258 / 0.40),
+    inset 0 0 24px oklch(0.60 0.24 260 / 0.20),
+    0 0 22px -2px oklch(0.70 0.26 258 / 0.55),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+html[data-theme="marco"] .btn-glossy:hover {
+  background: linear-gradient(180deg, oklch(0.38 0.18 260 / 0.65), oklch(0.24 0.14 265 / 0.80)) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.20 258 / 0.55),
+    inset 0 0 28px oklch(0.65 0.26 260 / 0.30),
+    0 0 30px -2px oklch(0.75 0.28 260 / 0.75),
+    0 10px 24px -8px oklch(0 0 0 / 0.60) !important;
+}
+
+/* Red / destructive pill — translucent coral glass with warm glow */
+html[data-theme="marco"] .btn-glossy-red,
+html[data-theme="marco"] .bg-red-500,
+html[data-theme="marco"] .bg-red-600,
+html[data-theme="marco"] button[class*="from-red-5"],
+html[data-theme="marco"] button[class*="from-red-6"],
+html[data-theme="marco"] a[class*="from-red-5"],
+html[data-theme="marco"] a[class*="from-red-6"] {
+  background: linear-gradient(180deg, oklch(0.45 0.20 32 / 0.55), oklch(0.28 0.16 28 / 0.70)) !important;
+  border: 1.5px solid oklch(0.78 0.22 35 / 0.80) !important;
+  color: oklch(0.98 0.10 40) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.18 35 / 0.45),
+    inset 0 0 22px oklch(0.65 0.24 35 / 0.20),
+    0 0 22px -2px oklch(0.72 0.24 35 / 0.60),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+
+html[data-theme="marco"] .bg-amber-500,
+html[data-theme="marco"] .bg-orange-500,
+html[data-theme="marco"] button[class*="from-amber-"],
+html[data-theme="marco"] button[class*="from-orange-"],
+html[data-theme="marco"] a[class*="from-amber-"],
+html[data-theme="marco"] a[class*="from-orange-"] {
+  background: linear-gradient(180deg, oklch(0.48 0.18 55 / 0.55), oklch(0.30 0.16 40 / 0.70)) !important;
+  border: 1.5px solid oklch(0.82 0.20 50 / 0.80) !important;
+  color: oklch(0.96 0.14 60) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.92 0.18 55 / 0.45),
+    inset 0 0 22px oklch(0.65 0.22 50 / 0.20),
+    0 0 22px -2px oklch(0.75 0.22 45 / 0.55),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+
+html[data-theme="marco"] .btn-glossy-green,
+html[data-theme="marco"] button[class*="from-emerald-"],
+html[data-theme="marco"] button[class*="from-green-"],
+html[data-theme="marco"] a[class*="from-emerald-"],
+html[data-theme="marco"] a[class*="from-green-"] {
+  background: linear-gradient(180deg, oklch(0.42 0.16 155 / 0.55), oklch(0.26 0.14 155 / 0.70)) !important;
+  border: 1.5px solid oklch(0.75 0.18 155 / 0.80) !important;
+  color: oklch(0.96 0.14 155) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.18 155 / 0.45),
+    inset 0 0 22px oklch(0.60 0.20 155 / 0.20),
+    0 0 22px -2px oklch(0.70 0.20 155 / 0.55),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+
+/* "Ink" (dark) pill — invisible against Marco's dark bg by default. Retint
+ * to a translucent violet-navy glass with cyan glow so it reads as a
+ * primary action (e.g. the Logout button in the trainee header). */
+html[data-theme="marco"] .btn-glossy-ink {
+  background: linear-gradient(180deg, oklch(0.36 0.18 280 / 0.65), oklch(0.22 0.14 275 / 0.80)) !important;
+  border: 1.5px solid oklch(0.80 0.22 280 / 0.75) !important;
+  color: oklch(0.98 0.03 280) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.92 0.20 280 / 0.45),
+    inset 0 0 22px oklch(0.65 0.24 275 / 0.22),
+    0 0 22px -2px oklch(0.72 0.26 275 / 0.60),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+html[data-theme="marco"] .btn-glossy-ink:hover {
+  filter: brightness(1.12) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.22 280 / 0.55),
+    inset 0 0 28px oklch(0.70 0.26 275 / 0.30),
+    0 0 30px -2px oklch(0.78 0.28 275 / 0.75),
+    0 10px 24px -8px oklch(0 0 0 / 0.6) !important;
+}
+
+/* Attendance banner and other tinted-50 surfaces use text-<color>-900 which
+ * stays dark on the retinted dark surfaces. Flip those dark tints to light. */
+html[data-theme="marco"] .text-emerald-900,
+html[data-theme="marco"] .text-emerald-800,
+html[data-theme="marco"] .text-emerald-700,
+html[data-theme="marco"] .text-green-900,
+html[data-theme="marco"] .text-green-800,
+html[data-theme="marco"] .text-green-700 { color: oklch(0.94 0.14 155) !important; }
+html[data-theme="marco"] .text-amber-900,
+html[data-theme="marco"] .text-amber-800,
+html[data-theme="marco"] .text-amber-700,
+html[data-theme="marco"] .text-orange-900,
+html[data-theme="marco"] .text-orange-800,
+html[data-theme="marco"] .text-orange-700,
+html[data-theme="marco"] .text-yellow-900,
+html[data-theme="marco"] .text-yellow-800 { color: oklch(0.94 0.14 75) !important; }
+html[data-theme="marco"] .text-red-900,
+html[data-theme="marco"] .text-red-800,
+html[data-theme="marco"] .text-red-700,
+html[data-theme="marco"] .text-rose-900,
+html[data-theme="marco"] .text-rose-800 { color: oklch(0.94 0.14 25) !important; }
+html[data-theme="marco"] .text-blue-900,
+html[data-theme="marco"] .text-blue-800,
+html[data-theme="marco"] .text-blue-700,
+html[data-theme="marco"] .text-indigo-900,
+html[data-theme="marco"] .text-indigo-800 { color: oklch(0.94 0.10 250) !important; }
+
+/* Attendance banner border ring — brighten so the pill reads on dark bg. */
+html[data-theme="marco"] .border-emerald-300\/60,
+html[data-theme="marco"] .border-emerald-300 { border-color: oklch(0.72 0.20 155 / 0.60) !important; }
+html[data-theme="marco"] .border-amber-300\/60,
+html[data-theme="marco"] .border-amber-300 { border-color: oklch(0.78 0.20 75 / 0.60) !important; }
+html[data-theme="marco"] .border-red-300\/60,
+html[data-theme="marco"] .border-red-300 { border-color: oklch(0.72 0.22 25 / 0.60) !important; }
+
+html[data-theme="marco"] [data-state="active"],
+html[data-theme="marco"] .tab-active,
+html[data-theme="marco"] .is-active {
+  background: linear-gradient(180deg, oklch(0.36 0.18 260 / 0.60), oklch(0.22 0.14 265 / 0.75)) !important;
+  border: 1.5px solid oklch(0.85 0.22 258 / 0.85) !important;
+  color: oklch(0.99 0.02 250) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.22 258 / 0.55),
+    inset 0 0 28px oklch(0.65 0.26 260 / 0.25),
+    0 0 32px -2px oklch(0.75 0.28 258 / 0.75),
+    0 10px 26px -8px oklch(0 0 0 / 0.6) !important;
+}
+
+/* Big display title (ADMIN PANEL / MARCO LORENZO / DAY x): white → cyan gradient + glow */
+html[data-theme="marco"] h1,
+html[data-theme="marco"] h1.font-normal,
+html[data-theme="marco"] .text-3xl.font-extrabold,
+html[data-theme="marco"] .text-2xl.font-extrabold {
+  background: linear-gradient(180deg, oklch(0.99 0.02 250) 0%, oklch(0.78 0.20 258) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 32px oklch(0.65 0.28 280 / 0.35);
+  letter-spacing: 0.01em;
+}
+
+/* Section side-accent titles (Evaluation blue bar, Corrections red bar) */
+html[data-theme="marco"] .border-l-4,
+html[data-theme="marco"] .border-l-2 {
+  filter: drop-shadow(0 0 8px oklch(0.65 0.26 260 / 0.45));
+}
+
+/* Inputs / textareas / date pickers become glossy navy pills */
+html[data-theme="marco"] input,
+html[data-theme="marco"] textarea,
+html[data-theme="marco"] select {
+  border-radius: 12px !important;
+  background: linear-gradient(180deg, oklch(0.20 0.10 262 / 0.75), oklch(0.14 0.09 265 / 0.85)) !important;
+  border: 1.5px solid oklch(0.72 0.22 258 / 0.55) !important;
+  color: oklch(0.98 0.02 250) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.18 258 / 0.25),
+    inset 0 0 14px oklch(0.55 0.22 260 / 0.15),
+    0 0 12px -2px oklch(0.60 0.24 260 / 0.35) !important;
+}
+html[data-theme="marco"] input:focus,
+html[data-theme="marco"] textarea:focus,
+html[data-theme="marco"] select:focus {
+  outline: none !important;
+  border-color: oklch(0.85 0.22 258 / 0.85) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.20 258 / 0.4),
+    0 0 0 3px oklch(0.72 0.22 258 / 0.35),
+    0 0 22px -2px oklch(0.72 0.26 258 / 0.55) !important;
+}
+
+/* Small checkbox squares stay square-ish, keep radius modest */
+html[data-theme="marco"] input[type="checkbox"] {
+  border-radius: 6px !important;
+}
+
+/* Ghost-style small "edit" links seen in Attendance Report */
+html[data-theme="marco"] a,
+html[data-theme="marco"] .story-link {
+  color: oklch(0.82 0.18 258) !important;
+}
+
+/* Info banner (attendance report top strip): translucent blue tint */
+html[data-theme="marco"] [class*="bg-blue-50"],
+html[data-theme="marco"] [class*="bg-sky-50"],
+html[data-theme="marco"] [class*="bg-indigo-50"] {
+  background: linear-gradient(180deg, oklch(0.28 0.14 262 / 0.55), oklch(0.20 0.12 265 / 0.65)) !important;
+  border: 1.5px solid oklch(0.72 0.22 258 / 0.45) !important;
+  color: oklch(0.96 0.03 250) !important;
+  box-shadow: 0 0 18px -4px oklch(0.60 0.24 260 / 0.35), inset 0 1px 0 oklch(0.85 0.18 258 / 0.25) !important;
+  border-radius: 16px !important;
+}
+
+/* Blue accent inline icons keep the palette but glow softly */
+html[data-theme="marco"] .text-blue-500,
+html[data-theme="marco"] .text-blue-600,
+html[data-theme="marco"] .text-sky-500,
+html[data-theme="marco"] .text-indigo-500 { color: oklch(0.80 0.20 258) !important; filter: drop-shadow(0 0 6px oklch(0.70 0.24 258 / 0.45)); }
+
+/* Divider / border-slate → glowing thin blue rules */
+html[data-theme="marco"] .border-slate-200,
+html[data-theme="marco"] .border-slate-300,
+html[data-theme="marco"] .border-gray-200,
+html[data-theme="marco"] .border-gray-300,
+html[data-theme="marco"] .border-neutral-200 {
+  border-color: oklch(0.72 0.22 258 / 0.35) !important;
+}
+
+/* NO / status chips (small red/gray pills inside eval rows) keep pill shape and glow */
+html[data-theme="marco"] [class*="bg-red-100"],
+html[data-theme="marco"] [class*="bg-rose-100"] {
+  background: linear-gradient(180deg, oklch(0.55 0.22 25 / 0.85), oklch(0.42 0.20 22 / 0.95)) !important;
+  color: oklch(0.99 0.02 20) !important;
+  border: 1.5px solid oklch(0.72 0.22 25 / 0.7) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 12px -2px oklch(0.60 0.22 25 / 0.55) !important;
+}
+
+/* ============= MARCO STYLE — global consistency pass ============= */
+/* Sapphire / dark-blue text used in info panels — recolor for dark bg */
+html[data-theme="marco"] .text-sapphire-900,
+html[data-theme="marco"] .text-sapphire-800,
+html[data-theme="marco"] .text-sapphire-700,
+html[data-theme="marco"] .text-sapphire-600,
+html[data-theme="marco"] .text-sky-900,
+html[data-theme="marco"] .text-sky-800,
+html[data-theme="marco"] .text-sky-700,
+html[data-theme="marco"] .text-blue-900,
+html[data-theme="marco"] .text-blue-800,
+html[data-theme="marco"] .text-blue-700,
+html[data-theme="marco"] .text-indigo-900,
+html[data-theme="marco"] .text-indigo-800,
+html[data-theme="marco"] .text-indigo-700 { color: oklch(0.88 0.14 258) !important; }
+html[data-theme="marco"] .text-emerald-700,
+html[data-theme="marco"] .text-emerald-800,
+html[data-theme="marco"] .text-green-700,
+html[data-theme="marco"] .text-green-800 { color: oklch(0.85 0.18 155) !important; }
+html[data-theme="marco"] .text-amber-700,
+html[data-theme="marco"] .text-amber-800,
+html[data-theme="marco"] .text-orange-700,
+html[data-theme="marco"] .text-yellow-700 { color: oklch(0.86 0.18 75) !important; }
+html[data-theme="marco"] .text-rose-700,
+html[data-theme="marco"] .text-rose-800,
+html[data-theme="marco"] .text-red-700,
+html[data-theme="marco"] .text-red-800 { color: oklch(0.82 0.20 25) !important; }
+
+/* Sapphire / sky / blue tinted backgrounds (info & rule panels) */
+html[data-theme="marco"] [class*="bg-sapphire-50"],
+html[data-theme="marco"] [class*="bg-sapphire-100"],
+html[data-theme="marco"] [class*="from-sapphire-50"],
+html[data-theme="marco"] [class*="to-sapphire-50"],
+html[data-theme="marco"] [class*="bg-sky-50"],
+html[data-theme="marco"] [class*="bg-sky-100"],
+html[data-theme="marco"] [class*="bg-indigo-50"],
+html[data-theme="marco"] [class*="bg-indigo-100"] {
+  background: linear-gradient(180deg, oklch(0.26 0.12 262 / 0.65), oklch(0.18 0.10 265 / 0.80)) !important;
+  color: oklch(0.96 0.03 250) !important;
+  border-color: oklch(0.72 0.22 258 / 0.45) !important;
+}
+html[data-theme="marco"] .border-sapphire-100,
+html[data-theme="marco"] .border-sapphire-200,
+html[data-theme="marco"] .border-sapphire-300,
+html[data-theme="marco"] .border-sky-200,
+html[data-theme="marco"] .border-blue-200,
+html[data-theme="marco"] .border-indigo-200 {
+  border-color: oklch(0.72 0.22 258 / 0.40) !important;
+}
+
+/* Any card-ish container: uniform rounded + translucent glass + subtle glow */
+html[data-theme="marco"] .rounded-xl,
+html[data-theme="marco"] .rounded-2xl,
+html[data-theme="marco"] .rounded-3xl {
+  border-radius: 20px !important;
+}
+html[data-theme="marco"] .rounded-lg { border-radius: 14px !important; }
+html[data-theme="marco"] .rounded-md { border-radius: 10px !important; }
+/* Buttons/pills win the radius war */
+html[data-theme="marco"] button,
+html[data-theme="marco"] [role="tab"],
+html[data-theme="marco"] a.btn-glossy,
+html[data-theme="marco"] a.glass-chip { border-radius: 9999px !important; }
+/* Keep checkbox/radio square */
+html[data-theme="marco"] input[type="checkbox"],
+html[data-theme="marco"] input[type="radio"] { border-radius: 6px !important; }
+
+/* Generic solid-color card backgrounds (bg-white, bg-slate-50, bg-gray-50) */
+html[data-theme="marco"] .bg-slate-50,
+html[data-theme="marco"] .bg-slate-100,
+html[data-theme="marco"] .bg-gray-50,
+html[data-theme="marco"] .bg-gray-100,
+html[data-theme="marco"] .bg-neutral-50,
+html[data-theme="marco"] .bg-neutral-100,
+html[data-theme="marco"] .bg-zinc-50,
+html[data-theme="marco"] .bg-zinc-100 {
+  background: linear-gradient(180deg, oklch(0.22 0.11 262 / 0.60), oklch(0.16 0.09 265 / 0.75)) !important;
+  color: oklch(0.96 0.02 250) !important;
+  border-color: oklch(0.72 0.22 258 / 0.35) !important;
+}
+
+/* Modal / dialog / popover / dropdown surfaces */
+html[data-theme="marco"] [role="dialog"],
+html[data-theme="marco"] [role="menu"],
+html[data-theme="marco"] [role="listbox"],
+html[data-theme="marco"] [data-radix-popper-content-wrapper] > *,
+html[data-theme="marco"] [data-state="open"][class*="rounded"] {
+  background: linear-gradient(180deg, oklch(0.20 0.11 262 / 0.92), oklch(0.14 0.09 265 / 0.96)) !important;
+  border: 1.5px solid oklch(0.72 0.22 258 / 0.55) !important;
+  border-radius: 20px !important;
+  color: oklch(0.96 0.02 250) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.15 258 / 0.30),
+    0 0 28px -4px oklch(0.60 0.24 265 / 0.45),
+    0 24px 60px -20px oklch(0 0 0 / 0.85) !important;
+  backdrop-filter: blur(22px) saturate(170%);
+}
+html[data-theme="marco"] [role="menuitem"],
+html[data-theme="marco"] [role="option"] {
+  color: oklch(0.96 0.02 250) !important;
+  border-radius: 10px !important;
+}
+html[data-theme="marco"] [role="menuitem"]:hover,
+html[data-theme="marco"] [role="option"]:hover,
+html[data-theme="marco"] [role="menuitem"][data-highlighted],
+html[data-theme="marco"] [role="option"][data-highlighted] {
+  background: oklch(0.32 0.16 262 / 0.75) !important;
+  color: oklch(0.99 0.02 250) !important;
+}
+
+/* Table header / bg rows in trainee lists */
+html[data-theme="marco"] thead,
+html[data-theme="marco"] thead tr,
+html[data-theme="marco"] th {
+  background: oklch(0.24 0.12 262 / 0.55) !important;
+  color: oklch(0.85 0.15 258) !important;
+}
+html[data-theme="marco"] tbody tr {
+  border-color: oklch(0.72 0.22 258 / 0.20) !important;
+}
+html[data-theme="marco"] tbody tr:hover {
+  background: oklch(0.28 0.14 262 / 0.35) !important;
+}
+
+/* All headings in Marco get the same crisp white->cyan treatment */
+html[data-theme="marco"] h2,
+html[data-theme="marco"] h3,
+html[data-theme="marco"] h4 {
+  color: oklch(0.98 0.03 250) !important;
+  text-shadow: 0 0 18px oklch(0.60 0.24 260 / 0.35);
+}
+
+/* Modal name / title in Evaluation popup ("Marco Lorenzo" style) */
+html[data-theme="marco"] [role="dialog"] h1,
+html[data-theme="marco"] [role="dialog"] h2,
+html[data-theme="marco"] [role="dialog"] .text-3xl,
+html[data-theme="marco"] [role="dialog"] .text-4xl {
+  background: linear-gradient(180deg, oklch(0.99 0.02 250) 0%, oklch(0.78 0.20 258) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 0 32px oklch(0.65 0.28 280 / 0.35);
+  letter-spacing: 0.01em;
+  font-weight: 700;
+}
+/* Force the Evaluate modal name (which sets an inline dark gradient via style="")
+ * to the bright cyan glow in Marco. Attribute selector beats inline `style`
+ * declarations that don't use !important. */
+html[data-theme="marco"] h2[style*="linear-gradient"],
+html[data-theme="marco"] h1[style*="linear-gradient"] {
+  background: linear-gradient(180deg, oklch(0.96 0.03 250) 0%, oklch(0.72 0.22 258) 55%, oklch(0.48 0.24 265) 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  /* Dark deep-navy halo so the name pops against the light navy header panel */
+  text-shadow:
+    0 2px 0 oklch(0.10 0.06 265 / 0.55),
+    0 0 22px oklch(0.10 0.06 265 / 0.75),
+    0 0 44px oklch(0.14 0.10 265 / 0.55);
+  filter:
+    drop-shadow(0 2px 6px oklch(0.08 0.05 265 / 0.7))
+    drop-shadow(0 0 18px oklch(0.12 0.08 265 / 0.55));
+}
+
+/* Selected / pressed / active — translucent glass, never a flat fill */
+html[data-theme="marco"] .bg-primary,
+html[data-theme="marco"] [aria-pressed="true"],
+html[data-theme="marco"] [aria-selected="true"] {
+  background: linear-gradient(180deg, oklch(0.36 0.18 260 / 0.60), oklch(0.22 0.14 265 / 0.75)) !important;
+  color: oklch(0.99 0.02 250) !important;
+  border: 1.5px solid oklch(0.85 0.22 258 / 0.85) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.22 258 / 0.55),
+    inset 0 0 26px oklch(0.65 0.26 260 / 0.25),
+    0 0 28px -2px oklch(0.75 0.28 258 / 0.70),
+    0 8px 20px -8px oklch(0 0 0 / 0.6) !important;
+}
+
+/* Any small gray/slate/neutral pill (filters, ghost buttons) */
+html[data-theme="marco"] .bg-slate-200,
+html[data-theme="marco"] .bg-slate-300,
+html[data-theme="marco"] .bg-gray-200,
+html[data-theme="marco"] .bg-gray-300,
+html[data-theme="marco"] .bg-neutral-200 {
+  background: linear-gradient(180deg, oklch(0.30 0.12 262 / 0.75), oklch(0.20 0.10 265 / 0.85)) !important;
+  color: oklch(0.96 0.02 250) !important;
+  border: 1.5px solid oklch(0.72 0.22 258 / 0.45) !important;
+}
+
+/* Emerald / green pill success surfaces (attendance PRESENT etc) */
+html[data-theme="marco"] .bg-emerald-100,
+html[data-theme="marco"] .bg-green-100 {
+  background: linear-gradient(180deg, oklch(0.55 0.18 155 / 0.85), oklch(0.40 0.16 155 / 0.95)) !important;
+  color: oklch(0.99 0.02 155) !important;
+  border: 1.5px solid oklch(0.72 0.18 155 / 0.65) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 12px -2px oklch(0.60 0.20 155 / 0.55) !important;
+}
+html[data-theme="marco"] .bg-amber-100,
+html[data-theme="marco"] .bg-orange-100,
+html[data-theme="marco"] .bg-yellow-100 {
+  background: linear-gradient(180deg, oklch(0.65 0.18 70 / 0.85), oklch(0.48 0.18 55 / 0.95)) !important;
+  color: oklch(0.99 0.02 60) !important;
+  border: 1.5px solid oklch(0.75 0.18 65 / 0.65) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 12px -2px oklch(0.62 0.20 60 / 0.55) !important;
+}
+
+/* Divider borders inside info panels (border-sapphire-100, border-slate-100) */
+html[data-theme="marco"] .border-slate-100,
+html[data-theme="marco"] .border-gray-100,
+html[data-theme="marco"] .border-neutral-100 {
+  border-color: oklch(0.72 0.22 258 / 0.25) !important;
+}
+
+html[data-theme="marco"] .bg-sapphire-600,
+html[data-theme="marco"] .bg-sapphire-700,
+html[data-theme="marco"] .bg-sky-600,
+html[data-theme="marco"] .bg-blue-600 {
+  background: linear-gradient(180deg, oklch(0.36 0.18 260 / 0.65), oklch(0.22 0.14 265 / 0.80)) !important;
+  color: oklch(0.99 0.02 250) !important;
+  border: 1.5px solid oklch(0.82 0.22 258 / 0.75) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.20 258 / 0.50),
+    0 0 16px -2px oklch(0.72 0.26 258 / 0.65) !important;
+}
+
+/* Muted body copy in info / rule panels */
+html[data-theme="marco"] p,
+html[data-theme="marco"] li,
+html[data-theme="marco"] span,
+html[data-theme="marco"] label { color: oklch(0.94 0.03 250); }
+html[data-theme="marco"] .text-muted-foreground,
+html[data-theme="marco"] .text-muted { color: oklch(0.82 0.06 250) !important; }
+
+/* Italic hint text used in "Exact prompts the trainee sees" */
+html[data-theme="marco"] i,
+html[data-theme="marco"] em { color: oklch(0.88 0.10 258); }
+
+/* ============= MARCO — uniform translucent glass buttons by color family ============= */
+/* Any solid tailwind color button becomes a translucent pill that glows in its own hue. */
+html[data-theme="marco"] button.bg-green-500,
+html[data-theme="marco"] button.bg-green-600,
+html[data-theme="marco"] button.bg-green-700,
+html[data-theme="marco"] button.bg-emerald-500,
+html[data-theme="marco"] button.bg-emerald-600,
+html[data-theme="marco"] a.bg-green-600,
+html[data-theme="marco"] a.bg-emerald-600 {
+  background: linear-gradient(180deg, oklch(0.42 0.16 155 / 0.55), oklch(0.26 0.14 155 / 0.70)) !important;
+  border: 1.5px solid oklch(0.75 0.18 155 / 0.80) !important;
+  color: oklch(0.96 0.14 155) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.18 155 / 0.45),
+    0 0 22px -2px oklch(0.70 0.20 155 / 0.55),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+html[data-theme="marco"] button.bg-yellow-300,
+html[data-theme="marco"] button.bg-yellow-400,
+html[data-theme="marco"] button.bg-yellow-500,
+html[data-theme="marco"] button.bg-amber-400,
+html[data-theme="marco"] button.bg-amber-500 {
+  background: linear-gradient(180deg, oklch(0.48 0.18 85 / 0.55), oklch(0.30 0.16 75 / 0.70)) !important;
+  border: 1.5px solid oklch(0.85 0.20 85 / 0.80) !important;
+  color: oklch(0.96 0.16 85) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.20 85 / 0.50),
+    0 0 22px -2px oklch(0.80 0.22 85 / 0.60),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+html[data-theme="marco"] button.bg-red-50,
+html[data-theme="marco"] button.bg-red-100 {
+  background: linear-gradient(180deg, oklch(0.42 0.18 28 / 0.55), oklch(0.26 0.14 28 / 0.70)) !important;
+  border: 1.5px solid oklch(0.78 0.22 32 / 0.80) !important;
+  color: oklch(0.94 0.18 32) !important;
+  border-radius: 9999px !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.20 32 / 0.45),
+    0 0 22px -2px oklch(0.72 0.24 32 / 0.55),
+    0 8px 20px -8px oklch(0 0 0 / 0.55) !important;
+}
+/* Emerald / red static status pill (ANNOUNCED · timestamp) */
+html[data-theme="marco"] span.bg-emerald-50,
+html[data-theme="marco"] span.bg-emerald-100,
+html[data-theme="marco"] span.bg-green-50,
+html[data-theme="marco"] span.bg-green-100 {
+  background: linear-gradient(180deg, oklch(0.42 0.16 155 / 0.55), oklch(0.26 0.14 155 / 0.70)) !important;
+  border: 1.5px solid oklch(0.75 0.18 155 / 0.75) !important;
+  color: oklch(0.94 0.14 155) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 0 14px -2px oklch(0.70 0.20 155 / 0.55) !important;
+}
+
+/* ============= MARCO — data tables (ScoreTable / evaluation live viewer) ============= */
+html[data-theme="marco"] table { color: oklch(0.96 0.02 250) !important; }
+html[data-theme="marco"] table td,
+html[data-theme="marco"] table th {
+  color: oklch(0.96 0.02 250) !important;
+  border-color: oklch(0.72 0.22 258 / 0.20) !important;
+  background-color: transparent !important;
+}
+html[data-theme="marco"] tbody tr:nth-child(odd),
+html[data-theme="marco"] tbody tr:nth-child(odd) td { background-color: oklch(0.20 0.10 262 / 0.55) !important; }
+html[data-theme="marco"] tbody tr:nth-child(even),
+html[data-theme="marco"] tbody tr:nth-child(even) td { background-color: oklch(0.24 0.11 262 / 0.35) !important; }
+html[data-theme="marco"] tbody tr:hover,
+html[data-theme="marco"] tbody tr:hover td { background-color: oklch(0.32 0.16 262 / 0.55) !important; }
+/* Cells that are score digits (0/1/5) — keep them bright */
+html[data-theme="marco"] table .text-slate-400,
+html[data-theme="marco"] table .text-slate-500,
+html[data-theme="marco"] table .text-gray-400,
+html[data-theme="marco"] table .text-gray-500 { color: oklch(0.82 0.10 258) !important; }
+
+/* Semantic surfaces (shadcn tokens) — bg-card, bg-muted, bg-popover */
+html[data-theme="marco"] .bg-card,
+html[data-theme="marco"] .bg-popover,
+html[data-theme="marco"] .bg-muted {
+  background: linear-gradient(180deg, oklch(0.22 0.11 262 / 0.60), oklch(0.16 0.09 265 / 0.75)) !important;
+  color: oklch(0.96 0.02 250) !important;
+  border-color: oklch(0.72 0.22 258 / 0.40) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.15 258 / 0.25),
+    0 0 18px -4px oklch(0.60 0.24 265 / 0.30),
+    0 12px 30px -14px oklch(0 0 0 / 0.65) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+}
+html[data-theme="marco"] .text-card-foreground,
+html[data-theme="marco"] .text-popover-foreground { color: oklch(0.96 0.02 250) !important; }
+
+/* Marco card variables — so anything reading var(--card) inherits the theme */
+html[data-theme="marco"] {
+  --card: oklch(0.22 0.11 262 / 0.60);
+  --card-foreground: oklch(0.96 0.02 250);
+  --popover: oklch(0.20 0.11 262 / 0.90);
+  --popover-foreground: oklch(0.96 0.02 250);
+  --muted: oklch(0.24 0.10 262 / 0.55);
+  --muted-foreground: oklch(0.82 0.06 250);
+  --border: oklch(0.72 0.22 258 / 0.40);
+  --input: oklch(0.72 0.22 258 / 0.45);
+  --background: oklch(0.12 0.08 265);
+  --secondary: oklch(0.24 0.11 262 / 0.65);
+  --secondary-foreground: oklch(0.96 0.02 250);
+  --accent: oklch(0.28 0.14 262 / 0.65);
+  --accent-foreground: oklch(0.99 0.02 250);
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.99 0.02 20);
+}
+html[data-theme] .glass-panel,
+html[data-theme] .glass-card,
+html[data-theme] .glass-chip,
+html[data-theme] [class*="btn-glossy"] {
+  transition: background 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
+}
+
+/* Interactive polish shared across themes */
+.glass-panel:hover, .glass-card:hover {
+  box-shadow: var(--glass-shadow), var(--glass-highlight), 0 20px 40px -20px oklch(0 0 0 / 0.15);
+}
+html[data-theme="mint"] {
+  --gradient-app:
+    radial-gradient(1200px 600px at 8% -10%, oklch(0.88 0.09 165 / 0.7), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, oklch(0.78 0.14 160 / 0.45), transparent 55%),
+    radial-gradient(700px 400px at 50% 110%, oklch(0.85 0.10 150 / 0.35), transparent 60%),
+    linear-gradient(180deg, oklch(0.97 0.03 160), oklch(0.93 0.05 158));
+}
+html[data-theme="sunset"] {
+  --gradient-app:
+    radial-gradient(1200px 600px at 8% -10%, oklch(0.90 0.10 60 / 0.75), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, oklch(0.80 0.16 40 / 0.55), transparent 55%),
+    radial-gradient(700px 400px at 50% 110%, oklch(0.78 0.18 25 / 0.35), transparent 60%),
+    linear-gradient(180deg, oklch(0.97 0.04 65), oklch(0.92 0.06 55));
+}
+html[data-theme="violet"] {
+  --gradient-app:
+    radial-gradient(1200px 600px at 8% -10%, oklch(0.88 0.08 300 / 0.7), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, oklch(0.72 0.18 300 / 0.45), transparent 55%),
+    radial-gradient(700px 400px at 50% 110%, oklch(0.70 0.20 320 / 0.30), transparent 60%),
+    linear-gradient(180deg, oklch(0.96 0.03 300), oklch(0.91 0.05 305));
+}
+
+@utility login-bg {
+  /* Let the theme's body background (including image layers like Marco's
+   * blurred wave and any per-theme radial gradients) show through. */
+  background: transparent;
+}
+
+
+@utility glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  border-radius: var(--radius-xl);
+}
+
+@utility glass-panel {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-highlight);
+  border-radius: var(--radius-2xl);
+}
+
+@utility glass-chip {
+  background: var(--chip-bg, oklch(1 0 0 / 0.6));
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 1.5px solid var(--chip-border, oklch(0.42 0.14 258 / 0.55));
+  box-shadow: inset 0 1px 0 var(--chip-highlight, oklch(1 0 0 / 0.9)), 0 1px 3px oklch(0 0 0 / 0.15);
+  color: var(--foreground);
+}
+
+@utility btn-glossy {
+  background: var(--gradient-primary);
+  color: var(--primary-foreground);
+  border: 1px solid oklch(0.40 0.16 258 / 0.9);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 16px -6px oklch(0.30 0.16 258 / 0.55);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  &:hover { filter: brightness(1.12) saturate(1.1); transform: translateY(-2px) scale(1.02); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 16px 32px -10px oklch(0.30 0.16 258 / 0.75); }
+  &:active { transform: translateY(1px) scale(0.99); }
+}
+
+@utility btn-glossy-red {
+  background: var(--gradient-accent);
+  color: var(--accent-foreground);
+  border: 1px solid oklch(0.50 0.22 27 / 0.9);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 16px -6px oklch(0.55 0.22 27 / 0.55);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  &:hover { filter: brightness(1.12) saturate(1.1); transform: translateY(-2px) scale(1.02); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 16px 32px -10px oklch(0.55 0.22 27 / 0.75); }
+  &:active { transform: translateY(1px) scale(0.99); }
+}
+
+@utility btn-glossy-ink {
+  background: var(--gradient-ink);
+  color: oklch(0.985 0.005 250);
+  border: 1px solid oklch(0.14 0.03 255 / 0.9);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.18), 0 6px 16px -6px oklch(0.14 0.03 255 / 0.55);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  &:hover { filter: brightness(1.2); transform: translateY(-2px) scale(1.02); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.3), 0 16px 32px -10px oklch(0.14 0.03 255 / 0.75); }
+  &:active { transform: translateY(1px) scale(0.99); }
+}
+
+@utility btn-glossy-green {
+  background: linear-gradient(135deg, oklch(0.62 0.17 145), oklch(0.50 0.18 150));
+  color: oklch(0.99 0.01 145);
+  border: 1px solid oklch(0.40 0.16 150 / 0.9);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35), 0 6px 16px -6px oklch(0.45 0.18 150 / 0.55);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
+  &:hover { filter: brightness(1.12) saturate(1.1); transform: translateY(-2px) scale(1.02); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.5), 0 16px 32px -10px oklch(0.45 0.18 150 / 0.75); }
+  &:active { transform: translateY(1px) scale(0.99); }
+}
+
+@utility ring-glow {
+  box-shadow: 0 0 0 1px oklch(0.55 0.16 255 / 0.35), 0 0 24px -6px oklch(0.55 0.16 255 / 0.45);
+}
+
+@utility title-display {
+  font-family: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  color: #2c5aa8;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+h1.font-normal {
+  background: linear-gradient(
+    180deg,
+    oklch(0.18 0.04 258) 0%,
+    oklch(0.40 0.16 258) 100%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  letter-spacing: -0.01em;
+}
+
+/* Login page follows the active theme. Each theme's --foreground /
+ * .glass-panel token flip already handles readability inside the login
+ * card — no per-theme override needed here. */
+
+/* ---------- Micro-animations & transitions ---------- */
+
+@keyframes lv-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes lv-fade-in-up {
+  from { opacity: 0; transform: translate3d(0, 8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes lv-fade-in-down {
+  from { opacity: 0; transform: translate3d(0, -8px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes lv-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes lv-pop {
+  0%   { transform: scale(0.85); opacity: 0; }
+  60%  { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes lv-slide-in-right {
+  from { opacity: 0; transform: translate3d(12px, 0, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes lv-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes lv-pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.55 0.16 255 / 0.35); }
+  50%      { box-shadow: 0 0 0 8px oklch(0.55 0.16 255 / 0); }
+}
+@keyframes lv-shake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-4px); }
+  40%      { transform: translateX(4px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+@keyframes lv-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes lv-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+@keyframes lv-sheen {
+  0%   { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+@utility animate-fade-in       { animation: lv-fade-in 300ms ease-out both; }
+@utility animate-fade-in-up    { animation: lv-fade-in-up 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility animate-fade-in-down  { animation: lv-fade-in-down 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility animate-scale-in      { animation: lv-scale-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility animate-pop           { animation: lv-pop 320ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@utility animate-slide-in-right{ animation: lv-slide-in-right 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@utility animate-pulse-glow    { animation: lv-pulse-glow 1.8s ease-out infinite; }
+@utility animate-shake         { animation: lv-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@utility animate-float         { animation: lv-float 3.6s ease-in-out infinite; }
+@utility animate-spin-slow     { animation: lv-spin 2.4s linear infinite; }
+
+/* Staggered children entrance — apply to a parent, children fade-in-up in sequence. */
+@utility stagger-children {
+  & > * { animation: lv-fade-in-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  & > *:nth-child(1)  { animation-delay: 20ms; }
+  & > *:nth-child(2)  { animation-delay: 60ms; }
+  & > *:nth-child(3)  { animation-delay: 100ms; }
+  & > *:nth-child(4)  { animation-delay: 140ms; }
+  & > *:nth-child(5)  { animation-delay: 180ms; }
+  & > *:nth-child(6)  { animation-delay: 220ms; }
+  & > *:nth-child(7)  { animation-delay: 260ms; }
+  & > *:nth-child(8)  { animation-delay: 300ms; }
+  & > *:nth-child(9)  { animation-delay: 340ms; }
+  & > *:nth-child(n+10){ animation-delay: 380ms; }
+}
+
+/* Interactive helpers */
+@utility hover-lift {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 220ms ease;
+  will-change: transform;
+  &:hover { transform: translateY(-3px) scale(1.01); box-shadow: 0 18px 40px -18px oklch(0.30 0.16 258 / 0.45); }
+  &:active { transform: translateY(0) scale(0.995); }
+}
+
+@utility hover-tilt {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover { transform: perspective(700px) rotateX(2deg) rotateY(-2deg) translateY(-2px); }
+}
+
+@utility press-scale {
+  transition: transform 120ms ease;
+  &:active { transform: scale(0.96); }
+}
+
+@utility focus-ring {
+  transition: box-shadow 180ms ease, outline-color 180ms ease;
+  &:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.55 0.16 255 / 0.35), 0 0 0 1px oklch(0.55 0.16 255 / 0.9); }
+}
+
+/* Animated underline link (story-link style) */
+@utility story-link {
+  position: relative;
+  display: inline-block;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  &:hover::after { transform: scaleX(1); transform-origin: left; }
+}
+
+/* Glossy sheen sweep on hover — pair with overflow-hidden container */
+@utility sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, oklch(1 0 0 / 0.35), transparent);
+    transform: translateX(-120%) skewX(-20deg);
+    pointer-events: none;
+    z-index: 1;
+  }
+  &:hover::before { animation: lv-sheen 850ms ease-out; }
+}
+
+/* Skeleton shimmer */
+@utility shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.95 0.01 255) 0%,
+    oklch(0.99 0.005 255) 50%,
+    oklch(0.95 0.01 255) 100%
+  );
+  background-size: 200% 100%;
+  animation: lv-shimmer 1.6s linear infinite;
+}
+
+/* Smoother global interactions */
+@layer base {
+  a, button, [role="button"], summary {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 180ms ease,
+      opacity 180ms ease;
+  }
+  input, textarea, select {
+    transition: box-shadow 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+  input:focus-visible, textarea:focus-visible, select:focus-visible {
+    box-shadow: 0 0 0 3px oklch(0.55 0.16 255 / 0.25);
+  }
+  img {
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+  }
+}
+
+/* Radix dialogs/popovers already toggle data-state=open/closed — smooth them everywhere */
+[data-state="open"][data-radix-popper-content-wrapper],
+[data-state="open"][role="dialog"],
+[data-state="open"][data-radix-menu-content],
+[data-state="open"][data-radix-popover-content],
+[data-state="open"][data-radix-tooltip-content],
+[data-state="open"][data-radix-hover-card-content] {
+  animation: lv-scale-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Respect user preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============= MARCO — soften sharp edges / diffuse the glow ============= */
+/* Kill hard 1.5px borders and crisp text-shadow rings that read as "sharp
+ * lines". Everything gets a hair-thin translucent border and a wide, low-alpha
+ * halo instead of a tight bright ring. */
+html[data-theme="marco"] .glass-card,
+html[data-theme="marco"] .glass-panel,
+html[data-theme="marco"] .glass-chip,
+html[data-theme="marco"] .btn-glossy,
+html[data-theme="marco"] .btn-glossy-red,
+html[data-theme="marco"] .btn-glossy-green,
+html[data-theme="marco"] .btn-glossy-ink,
+html[data-theme="marco"] [data-state="active"],
+html[data-theme="marco"] [aria-pressed="true"],
+html[data-theme="marco"] [aria-selected="true"],
+html[data-theme="marco"] .bg-card,
+html[data-theme="marco"] .bg-popover,
+html[data-theme="marco"] .bg-muted,
+html[data-theme="marco"] [role="dialog"],
+html[data-theme="marco"] [role="menu"],
+html[data-theme="marco"] [role="listbox"] {
+  border-width: 1px !important;
+  border-color: oklch(0.72 0.22 258 / 0.28) !important;
+}
+
+/* Buttons: replace the crisp 22px halo with a soft, layered wide bloom */
+html[data-theme="marco"] .btn-glossy {
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.18 258 / 0.25),
+    inset 0 0 40px oklch(0.60 0.24 260 / 0.10),
+    0 0 24px oklch(0.70 0.26 258 / 0.22),
+    0 0 60px oklch(0.65 0.24 260 / 0.14),
+    0 10px 24px -12px oklch(0 0 0 / 0.4) !important;
+}
+html[data-theme="marco"] .btn-glossy-red {
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.18 35 / 0.25),
+    inset 0 0 40px oklch(0.65 0.24 35 / 0.10),
+    0 0 24px oklch(0.72 0.24 35 / 0.22),
+    0 0 60px oklch(0.65 0.22 35 / 0.14),
+    0 10px 24px -12px oklch(0 0 0 / 0.4) !important;
+}
+html[data-theme="marco"] .btn-glossy-green {
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.18 155 / 0.25),
+    inset 0 0 40px oklch(0.60 0.20 155 / 0.10),
+    0 0 24px oklch(0.70 0.20 155 / 0.22),
+    0 0 60px oklch(0.60 0.20 155 / 0.14),
+    0 10px 24px -12px oklch(0 0 0 / 0.4) !important;
+}
+html[data-theme="marco"] .glass-chip {
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.18 258 / 0.18),
+    0 0 18px oklch(0.60 0.24 260 / 0.18),
+    0 0 42px oklch(0.60 0.24 260 / 0.10),
+    0 4px 12px -6px oklch(0 0 0 / 0.35) !important;
+}
+html[data-theme="marco"] .glass-card,
+html[data-theme="marco"] .glass-panel,
+html[data-theme="marco"] .bg-card,
+html[data-theme="marco"] .bg-popover {
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.15 258 / 0.18),
+    inset 0 0 60px oklch(0.55 0.22 258 / 0.08),
+    0 0 32px oklch(0.60 0.24 265 / 0.16),
+    0 0 80px oklch(0.55 0.22 265 / 0.10),
+    0 20px 44px -20px oklch(0 0 0 / 0.5) !important;
+}
+html[data-theme="marco"] [data-state="active"],
+html[data-theme="marco"] [aria-pressed="true"],
+html[data-theme="marco"] [aria-selected="true"] {
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.22 258 / 0.30),
+    inset 0 0 40px oklch(0.65 0.26 260 / 0.14),
+    0 0 28px oklch(0.75 0.28 258 / 0.35),
+    0 0 70px oklch(0.65 0.26 260 / 0.20),
+    0 10px 26px -12px oklch(0 0 0 / 0.5) !important;
+}
+
+/* Headings: diffuse halo, no crisp text-shadow ring */
+html[data-theme="marco"] h1,
+html[data-theme="marco"] h2,
+html[data-theme="marco"] h3,
+html[data-theme="marco"] h4 {
+  text-shadow:
+    0 0 28px oklch(0.65 0.26 260 / 0.28),
+    0 0 60px oklch(0.60 0.24 260 / 0.18) !important;
+}
+/* Colored section titles (Corrections red, Evaluation blue accent) */
+html[data-theme="marco"] .text-red-500,
+html[data-theme="marco"] .text-red-600,
+html[data-theme="marco"] .text-red-700 {
+  text-shadow:
+    0 0 24px oklch(0.68 0.22 28 / 0.30),
+    0 0 56px oklch(0.60 0.22 28 / 0.16) !important;
+}
+html[data-theme="marco"] .text-blue-500,
+html[data-theme="marco"] .text-blue-600,
+html[data-theme="marco"] .text-sky-500,
+html[data-theme="marco"] .text-indigo-500 {
+  filter: drop-shadow(0 0 10px oklch(0.70 0.24 258 / 0.30)) drop-shadow(0 0 22px oklch(0.65 0.24 258 / 0.18)) !important;
+}
+/* Left accent bars — soften the drop-shadow */
+html[data-theme="marco"] .border-l-4,
+html[data-theme="marco"] .border-l-2 {
+  filter: drop-shadow(0 0 6px oklch(0.65 0.26 260 / 0.28)) drop-shadow(0 0 16px oklch(0.60 0.24 260 / 0.16)) !important;
+}
+
+/* ============= MARCO — kill rectangular glow halos ============= */
+/* filter: drop-shadow on a full-width block traces the block's rectangle,
+ * which reads as a hard glowing box. Remove those filter rules and rely on
+ * soft, diffuse text-shadows on the text itself. */
+html[data-theme="marco"] .border-l-4,
+html[data-theme="marco"] .border-l-2 {
+  filter: none !important;
+}
+/* Section titles like "EVALUATION" / "CORRECTIONS" — use a smooth radial-ish
+ * text glow that fades to nothing instead of a tight color ring. */
+html[data-theme="marco"] h1,
+html[data-theme="marco"] h2,
+html[data-theme="marco"] h3,
+html[data-theme="marco"] h4 {
+  text-shadow:
+    0 0 8px oklch(0.60 0.24 260 / 0.30),
+    0 0 22px oklch(0.60 0.24 260 / 0.20),
+    0 0 44px oklch(0.60 0.24 260 / 0.10) !important;
+}
+html[data-theme="marco"] .text-red-500,
+html[data-theme="marco"] .text-red-600,
+html[data-theme="marco"] .text-red-700 {
+  text-shadow:
+    0 0 8px oklch(0.68 0.22 28 / 0.30),
+    0 0 22px oklch(0.68 0.22 28 / 0.18),
+    0 0 44px oklch(0.60 0.22 28 / 0.10) !important;
+}
+/* Accent bars themselves stay visible but no rectangular box-shadow */
+html[data-theme="marco"] [class*="border-l-"].border-red-500,
+html[data-theme="marco"] [class*="border-l-"].border-red-600,
+html[data-theme="marco"] [class*="border-l-"].border-blue-500,
+html[data-theme="marco"] [class*="border-l-"].border-sky-500 {
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* Colored blue accent text glow — softer */
+html[data-theme="marco"] .text-blue-500,
+html[data-theme="marco"] .text-blue-600,
+html[data-theme="marco"] .text-sky-500,
+html[data-theme="marco"] .text-indigo-500 {
+  filter: none !important;
+  text-shadow:
+    0 0 8px oklch(0.70 0.24 258 / 0.35),
+    0 0 22px oklch(0.65 0.24 258 / 0.20),
+    0 0 44px oklch(0.60 0.24 258 / 0.10) !important;
+}
+
+/* ============= MARCO — unified dropdown / select / popover theme ============= */
+/* Radix portals render outside the theme root. Match [data-theme="marco"] on
+ * html AND target the portalled surfaces directly by their Radix data attrs. */
+html[data-theme="marco"] [data-radix-popper-content-wrapper] > *,
+html[data-theme="marco"] [role="listbox"],
+html[data-theme="marco"] [role="menu"],
+html[data-theme="marco"] [data-radix-select-content],
+html[data-theme="marco"] [data-radix-dropdown-menu-content],
+html[data-theme="marco"] [data-radix-popover-content],
+html[data-theme="marco"] [data-radix-hover-card-content],
+html[data-theme="marco"] [data-radix-menu-content],
+html[data-theme="marco"] [data-radix-context-menu-content],
+html[data-theme="marco"] [cmdk-root],
+html[data-theme="marco"] [cmdk-list] {
+  background: linear-gradient(180deg,
+    oklch(0.22 0.11 262 / 0.85),
+    oklch(0.14 0.09 265 / 0.92)) !important;
+  color: oklch(0.96 0.02 250) !important;
+  border: 1px solid oklch(0.72 0.22 258 / 0.45) !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.15 258 / 0.28),
+    0 0 40px -8px oklch(0.60 0.24 265 / 0.35),
+    0 0 80px -10px oklch(0.55 0.22 300 / 0.25),
+    0 20px 50px -20px oklch(0 0 0 / 0.75) !important;
+}
+
+/* Menu / select items — glow-tinted hover, no flat white bar */
+html[data-theme="marco"] [role="option"],
+html[data-theme="marco"] [role="menuitem"],
+html[data-theme="marco"] [role="menuitemcheckbox"],
+html[data-theme="marco"] [role="menuitemradio"],
+html[data-theme="marco"] [cmdk-item] {
+  color: oklch(0.96 0.02 250) !important;
+  border-radius: 8px !important;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+html[data-theme="marco"] [role="option"][data-highlighted],
+html[data-theme="marco"] [role="option"]:focus,
+html[data-theme="marco"] [role="option"]:hover,
+html[data-theme="marco"] [role="menuitem"][data-highlighted],
+html[data-theme="marco"] [role="menuitem"]:focus,
+html[data-theme="marco"] [role="menuitem"]:hover,
+html[data-theme="marco"] [role="menuitemcheckbox"][data-highlighted],
+html[data-theme="marco"] [role="menuitemradio"][data-highlighted],
+html[data-theme="marco"] [cmdk-item][data-selected="true"] {
+  background: linear-gradient(180deg,
+    oklch(0.42 0.20 262 / 0.65),
+    oklch(0.32 0.18 265 / 0.70)) !important;
+  color: oklch(0.99 0.02 250) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.90 0.14 258 / 0.30),
+    0 0 22px -4px oklch(0.65 0.24 260 / 0.45) !important;
+}
+html[data-theme="marco"] [role="option"][data-state="checked"],
+html[data-theme="marco"] [role="menuitemcheckbox"][data-state="checked"],
+html[data-theme="marco"] [role="menuitemradio"][data-state="checked"] {
+  color: oklch(0.99 0.02 250) !important;
+  text-shadow: 0 0 12px oklch(0.75 0.22 258 / 0.60);
+}
+
+/* Select / dropdown triggers — glass pill matching chips */
+html[data-theme="marco"] [role="combobox"],
+html[data-theme="marco"] button[aria-haspopup="listbox"],
+html[data-theme="marco"] button[aria-haspopup="menu"] {
+  background: linear-gradient(180deg,
+    oklch(0.26 0.12 262 / 0.75),
+    oklch(0.18 0.10 265 / 0.85)) !important;
+  color: oklch(0.96 0.02 250) !important;
+  border: 1px solid oklch(0.72 0.22 258 / 0.45) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.85 0.15 258 / 0.25),
+    0 0 18px -4px oklch(0.60 0.24 265 / 0.35) !important;
+}
+
+/* Native <select> options fall back to browser UA, but the closed control
+ * still gets the glass treatment via the existing input/select rule. Give
+ * the option list a dark background where the browser honors it. */
+html[data-theme="marco"] select option,
+html[data-theme="marco"] select optgroup {
+  background-color: oklch(0.16 0.09 265) !important;
+  color: oklch(0.96 0.02 250) !important;
+}
+
+/* ============= Admin tabs — quiet outline until selected (Marco only) ============= */
+/* Scoped to the Marco theme so other themes keep their original tab look. */
+html[data-theme="marco"] .admin-tab:not(.is-active) {
+  background: transparent !important;
+  border: 1px solid oklch(0.78 0.16 230 / 0.45) !important;
+  color: oklch(0.90 0.06 240) !important;
+  box-shadow:
+    inset 0 0 0 1px oklch(0.85 0.18 225 / 0.18),
+    0 0 6px -1px oklch(0.78 0.20 230 / 0.28) !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+html[data-theme="marco"] .admin-tab:not(.is-active):hover {
+  border-color: oklch(0.85 0.20 225 / 0.75) !important;
+  color: oklch(0.98 0.04 235) !important;
+  box-shadow:
+    inset 0 0 0 1px oklch(0.90 0.20 225 / 0.35),
+    0 0 14px -2px oklch(0.82 0.22 225 / 0.55) !important;
+  background: oklch(0.30 0.14 245 / 0.20) !important;
+}
+html[data-theme="marco"] .admin-tab-sub:not(.is-active) {
+  border-radius: 8px !important;
+  padding-top: 2px !important;
+  padding-bottom: 2px !important;
+}
+/* Active tab — remove the hard border/ring so the glow bleeds freely
+ * instead of tracing a rectangle. */
+html[data-theme="marco"] .admin-tab.is-active,
+html[data-theme="marco"] .admin-tab.is-active:hover,
+html[data-theme="marco"] .admin-tab.is-active:focus,
+html[data-theme="marco"] .admin-tab.is-active:focus-visible {
+  border: 1px solid transparent !important;
+  background: linear-gradient(180deg, oklch(0.38 0.18 260 / 0.65), oklch(0.24 0.14 265 / 0.80)) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.10 245 / 0.55),
+    0 0 18px -1px oklch(0.85 0.22 240 / 0.85),
+    0 0 40px -4px oklch(0.72 0.24 255 / 0.75),
+    0 0 90px -10px oklch(0.65 0.26 270 / 0.55) !important;
+}
+/* Lock the active glow so leaving hover doesn't dim it (Marco only) */
+html[data-theme="marco"] .admin-tab.is-active,
+html[data-theme="marco"] .admin-tab.is-active:hover,
+html[data-theme="marco"] .admin-tab.is-active:focus,
+html[data-theme="marco"] .admin-tab.is-active:focus-visible {
+  filter: brightness(1.05) saturate(1.05) !important;
+}
+/* And keep the parent nav from clipping the halo */
+nav:has(> .admin-tab) { overflow: visible !important; }
+
+/* Separators inside menus — subtle glow line */
+html[data-theme="marco"] [data-radix-select-separator],
+html[data-theme="marco"] [data-radix-dropdown-menu-separator],
+html[data-theme="marco"] [role="separator"] {
+  background: linear-gradient(90deg,
+    transparent,
+    oklch(0.72 0.22 258 / 0.45),
+    transparent) !important;
+  height: 1px !important;
+}
+
+/* ============= Calendar (react-day-picker via shadcn) — themed ============= */
+/* Weekday header row: frosted glass strip */
+html[data-theme="marco"] [data-slot="calendar"] .rdp-weekdays,
+html[data-theme="marco"] [data-slot="calendar"] [class*="rdp-weekdays"] {
+  background: linear-gradient(180deg,
+    oklch(0.55 0.18 250 / 0.28),
+    oklch(0.45 0.16 258 / 0.20)) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid oklch(0.75 0.20 250 / 0.35) !important;
+  border-radius: 10px !important;
+  padding: 4px 2px !important;
+  box-shadow: inset 0 1px 0 oklch(0.90 0.18 250 / 0.25) !important;
+}
+html[data-theme="marco"] [data-slot="calendar"] .rdp-weekday,
+html[data-theme="marco"] [data-slot="calendar"] [class*="rdp-weekday"]:not([class*="weekdays"]) {
+  background: transparent !important;
+  border: 0 !important;
+  color: oklch(0.92 0.05 245) !important;
+  font-weight: 600 !important;
+}
+
+/* All day cells share the same transparent surface — selection lives only on the circular button. */
+html[data-theme="marco"] [data-slot="calendar"] .rdp-day,
+html[data-theme="marco"] [data-slot="calendar"] [class*="rdp-day"]:not([class*="rdp-day_button"]),
+html[data-theme="marco"] [data-slot="calendar"] td[role="gridcell"][aria-selected="true"],
+html[data-theme="marco"] [data-slot="calendar"] td[role="gridcell"][data-selected="true"],
+html[data-theme="marco"] [data-slot="calendar"] .rdp-selected {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Day buttons: perfect circle, no square focus ring, uniform surface */
+html[data-theme="marco"] [data-slot="calendar"] button[data-day] {
+  border-radius: 9999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: oklch(0.94 0.03 250) !important;
+}
+html[data-theme="marco"] [data-slot="calendar"] button[data-day]:hover {
+  background: oklch(0.55 0.18 258 / 0.25) !important;
+}
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-selected-single="true"],
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-range-start="true"],
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-range-end="true"] {
+  background: radial-gradient(circle at 30% 30%,
+    oklch(0.82 0.18 245),
+    oklch(0.55 0.22 258) 70%) !important;
+  border-radius: 9999px !important;
+  border: 1px solid oklch(0.85 0.20 250 / 0.55) !important;
+  color: oklch(0.99 0.02 250) !important;
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.12 245 / 0.45),
+    0 0 18px -2px oklch(0.65 0.24 260 / 0.75) !important;
+}
+/* Kill the focus square outline on the focused day */
+html[data-theme="marco"] [data-slot="calendar"] .rdp-day:focus,
+html[data-theme="marco"] [data-slot="calendar"] .rdp-day:focus-within,
+html[data-theme="marco"] [data-slot="calendar"] button[data-day]:focus,
+html[data-theme="marco"] [data-slot="calendar"] button[data-day]:focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 1px oklch(0.85 0.20 250 / 0.55) !important;
+  border-radius: 9999px !important;
+}
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-selected-single="true"]:focus,
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-selected-single="true"]:focus-visible,
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-range-start="true"]:focus,
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-range-start="true"]:focus-visible,
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-range-end="true"]:focus,
+html[data-theme="marco"] [data-slot="calendar"] button[data-day][data-range-end="true"]:focus-visible {
+  box-shadow:
+    inset 0 1px 0 oklch(0.95 0.12 245 / 0.45),
+    0 0 18px -2px oklch(0.65 0.24 260 / 0.75) !important;
+}
+
+/* =====================================================================
+ * Dark-theme readability sweep (midnight / neon / aurora / obsidian)
+ * ---------------------------------------------------------------------
+ * The Marco theme already retints inputs, .bg-background, and the
+ * sapphire info panel. The other dark themes were only retinting text
+ * classes, so raw `bg-background` inputs & rows kept the light default
+ * background — placeholder + values became near-invisible white-on-white.
+ * These rules mirror the Marco fixes for every dark theme.
+ * ===================================================================== */
+
+/* Inputs / textareas / selects — dark surface with legible light text */
+html[data-theme="midnight"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="midnight"] textarea,
+html[data-theme="midnight"] select,
+html[data-theme="neon"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="neon"] textarea,
+html[data-theme="neon"] select,
+html[data-theme="aurora"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="aurora"] textarea,
+html[data-theme="aurora"] select,
+html[data-theme="obsidian"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="obsidian"] textarea,
+html[data-theme="obsidian"] select {
+  background-color: oklch(0.22 0.05 262 / 0.75) !important;
+  color: oklch(0.97 0.02 250) !important;
+  border-color: oklch(0.72 0.14 258 / 0.45) !important;
+}
+html[data-theme="obsidian"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-theme="obsidian"] textarea,
+html[data-theme="obsidian"] select {
+  background-color: oklch(0.20 0.04 82 / 0.75) !important;
+  color: oklch(0.96 0.04 82) !important;
+  border-color: oklch(0.72 0.14 82 / 0.45) !important;
+}
+
+html[data-theme="midnight"] input::placeholder,
+html[data-theme="midnight"] textarea::placeholder,
+html[data-theme="neon"] input::placeholder,
+html[data-theme="neon"] textarea::placeholder,
+html[data-theme="aurora"] input::placeholder,
+html[data-theme="aurora"] textarea::placeholder,
+html[data-theme="obsidian"] input::placeholder,
+html[data-theme="obsidian"] textarea::placeholder {
+  color: oklch(0.82 0.06 250 / 0.7) !important;
+  opacity: 1;
+}
+
+/* .bg-background rows (Setup day rows, per-day link rows, small pills) */
+html[data-theme="midnight"] .bg-background,
+html[data-theme="neon"] .bg-background,
+html[data-theme="aurora"] .bg-background {
+  background-color: oklch(0.22 0.05 262 / 0.65) !important;
+  color: oklch(0.96 0.02 250) !important;
+  border-color: oklch(0.72 0.14 258 / 0.35) !important;
+}
+html[data-theme="obsidian"] .bg-background {
+  background-color: oklch(0.20 0.04 82 / 0.65) !important;
+  color: oklch(0.96 0.04 82) !important;
+  border-color: oklch(0.72 0.14 82 / 0.35) !important;
+}
+
+/* Sapphire info panel (`bg-gradient-to-br from-sapphire-50/60 to-white`)
+ * becomes a solid dark tinted panel so the muted body copy stays readable. */
+html[data-theme="midnight"] .from-sapphire-50\/60,
+html[data-theme="neon"] .from-sapphire-50\/60,
+html[data-theme="aurora"] .from-sapphire-50\/60,
+html[data-theme="obsidian"] .from-sapphire-50\/60,
+html[data-theme="marco"] .from-sapphire-50\/60 {
+  --tw-gradient-from: oklch(0.22 0.06 262 / 0.55) !important;
+}
+html[data-theme="midnight"] .to-white,
+html[data-theme="neon"] .to-white,
+html[data-theme="aurora"] .to-white,
+html[data-theme="obsidian"] .to-white,
+html[data-theme="marco"] .to-white {
+  --tw-gradient-to: oklch(0.18 0.05 262 / 0.70) !important;
+}
+html[data-theme="midnight"] .text-sapphire-900,
+html[data-theme="neon"] .text-sapphire-900,
+html[data-theme="aurora"] .text-sapphire-900,
+html[data-theme="obsidian"] .text-sapphire-900,
+html[data-theme="marco"] .text-sapphire-900 {
+  color: oklch(0.92 0.08 258) !important;
+}
+html[data-theme="midnight"] .border-sapphire-200\/70,
+html[data-theme="midnight"] .border-sapphire-100,
+html[data-theme="neon"] .border-sapphire-200\/70,
+html[data-theme="neon"] .border-sapphire-100,
+html[data-theme="aurora"] .border-sapphire-200\/70,
+html[data-theme="aurora"] .border-sapphire-100,
+html[data-theme="obsidian"] .border-sapphire-200\/70,
+html[data-theme="obsidian"] .border-sapphire-100,
+html[data-theme="marco"] .border-sapphire-200\/70,
+html[data-theme="marco"] .border-sapphire-100 {
+  border-color: oklch(0.72 0.14 258 / 0.35) !important;
+}
+
+/* Coloured accent text used inside the info panel (text-sky-700, emerald-700,
+ * amber-700, rose-700) needs to lift a bit against the darker surface. */
+html[data-theme="midnight"] .text-sky-700,
+html[data-theme="neon"] .text-sky-700,
+html[data-theme="aurora"] .text-sky-700,
+html[data-theme="obsidian"] .text-sky-700 { color: oklch(0.82 0.15 240) !important; }
+html[data-theme="midnight"] .text-emerald-700,
+html[data-theme="neon"] .text-emerald-700,
+html[data-theme="aurora"] .text-emerald-700,
+html[data-theme="obsidian"] .text-emerald-700 { color: oklch(0.82 0.18 155) !important; }
+html[data-theme="midnight"] .text-amber-700,
+html[data-theme="neon"] .text-amber-700,
+html[data-theme="aurora"] .text-amber-700,
+html[data-theme="obsidian"] .text-amber-700 { color: oklch(0.85 0.16 82) !important; }
+html[data-theme="midnight"] .text-rose-700,
+html[data-theme="neon"] .text-rose-700,
+html[data-theme="aurora"] .text-rose-700,
+html[data-theme="obsidian"] .text-rose-700 { color: oklch(0.80 0.18 20) !important; }
+
+/* Root tokens for each dark theme — without these, `bg-background`,
+ * `text-foreground`, `bg-card`, etc. all resolve to the light defaults
+ * from :root, which produces white pills with unreadable text. */
+html[data-theme="midnight"] {
+  --background: oklch(0.14 0.04 262);
+  --foreground: oklch(0.96 0.02 260);
+  --card: oklch(0.20 0.05 262 / 0.85);
+  --card-foreground: oklch(0.96 0.02 260);
+  --popover: oklch(0.20 0.05 262 / 0.95);
+  --popover-foreground: oklch(0.96 0.02 260);
+  --muted: oklch(0.24 0.05 262 / 0.55);
+  --muted-foreground: oklch(0.80 0.04 260);
+  --border: oklch(0.72 0.14 258 / 0.35);
+  --input: oklch(0.72 0.14 258 / 0.40);
+  --secondary: oklch(0.24 0.05 262 / 0.65);
+  --secondary-foreground: oklch(0.96 0.02 260);
+  --accent: oklch(0.28 0.08 262 / 0.65);
+  --accent-foreground: oklch(0.99 0.02 260);
+}
+html[data-theme="neon"] {
+  --background: oklch(0.10 0.04 265);
+  --foreground: oklch(0.96 0.03 200);
+  --card: oklch(0.16 0.05 265 / 0.85);
+  --card-foreground: oklch(0.96 0.03 200);
+  --popover: oklch(0.16 0.05 265 / 0.95);
+  --popover-foreground: oklch(0.96 0.03 200);
+  --muted: oklch(0.22 0.05 265 / 0.55);
+  --muted-foreground: oklch(0.78 0.06 220);
+  --border: oklch(0.70 0.20 200 / 0.35);
+  --input: oklch(0.70 0.20 200 / 0.40);
+  --secondary: oklch(0.20 0.05 265 / 0.65);
+  --secondary-foreground: oklch(0.96 0.03 200);
+  --accent: oklch(0.28 0.10 265 / 0.65);
+  --accent-foreground: oklch(0.99 0.02 250);
+}
+html[data-theme="aurora"] {
+  --background: oklch(0.12 0.04 240);
+  --foreground: oklch(0.95 0.03 200);
+  --card: oklch(0.18 0.05 240 / 0.85);
+  --card-foreground: oklch(0.95 0.03 200);
+  --popover: oklch(0.18 0.05 240 / 0.95);
+  --popover-foreground: oklch(0.95 0.03 200);
+  --muted: oklch(0.22 0.05 240 / 0.55);
+  --muted-foreground: oklch(0.78 0.05 220);
+  --border: oklch(0.72 0.14 200 / 0.35);
+  --input: oklch(0.72 0.14 200 / 0.40);
+  --secondary: oklch(0.22 0.05 240 / 0.65);
+  --secondary-foreground: oklch(0.95 0.03 200);
+  --accent: oklch(0.28 0.08 240 / 0.65);
+  --accent-foreground: oklch(0.99 0.02 240);
+}
+html[data-theme="obsidian"] {
+  --background: oklch(0.10 0.02 82);
+  --foreground: oklch(0.95 0.04 82);
+  --card: oklch(0.16 0.03 82 / 0.85);
+  --card-foreground: oklch(0.95 0.04 82);
+  --popover: oklch(0.16 0.03 82 / 0.95);
+  --popover-foreground: oklch(0.95 0.04 82);
+  --muted: oklch(0.22 0.03 82 / 0.55);
+  --muted-foreground: oklch(0.78 0.05 82);
+  --border: oklch(0.72 0.12 82 / 0.35);
+  --input: oklch(0.72 0.12 82 / 0.40);
+  --secondary: oklch(0.22 0.03 82 / 0.65);
+  --secondary-foreground: oklch(0.95 0.04 82);
+  --accent: oklch(0.28 0.08 82 / 0.65);
+  --accent-foreground: oklch(0.99 0.02 82);
+}
+
+/* =====================================================================
+   MARCO — Premium glassmorphism redesign override (admin panel)
+   Overrides earlier neon-glow Marco rules with a clean Apple / Win11
+   acrylic look. Kept at end-of-file so it wins the cascade.
+   Scope: only html[data-theme="marco"] — no other theme is affected.
+   ===================================================================== */
+
+/* --- 1. Background: blurred wave image + dark navy overlay --- */
+html[data-theme="marco"] {
+  background: #08182F !important;
+}
+html[data-theme="marco"] body {
+  background: transparent !important;
+}
+/* The image layer — blurred so nothing feels busy behind the glass */
+html[data-theme="marco"] body::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: -20px !important;
+  z-index: -2 !important;
+  background-image: url("/__l5e/assets-v1/796f9fa2-9092-44a3-b62b-debb5aeaf10c/marco-bg-v2.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  filter: blur(4px) !important;
+  transform: scale(1.04) !important;
+  pointer-events: none !important;
+}
+/* Dark navy overlay for text readability */
+html[data-theme="marco"] body::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  background: rgba(8, 24, 47, 0.68) !important;
+  pointer-events: none !important;
+}
+/* Make sure the app-bg wrapper is fully transparent so background shows */
+html[data-theme="marco"] .app-bg {
+  background: transparent !important;
+}
+html[data-theme="marco"] .login-bg {
+  background: transparent !important;
+}
+
+/* --- 2. Shadcn design tokens: white text, translucent surfaces --- */
+html[data-theme="marco"] {
+  --background: transparent;
+  --foreground: #ffffff;
+  --card: rgba(15, 25, 55, 0.35);
+  --card-foreground: #ffffff;
+  --popover: rgba(15, 25, 55, 0.85);
+  --popover-foreground: #ffffff;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: rgba(255, 255, 255, 0.65);
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.12);
+  --secondary: rgba(255, 255, 255, 0.06);
+  --secondary-foreground: #ffffff;
+  --accent: rgba(59, 130, 246, 0.25);
+  --accent-foreground: #ffffff;
+  --primary: #3B82F6;
+  --primary-foreground: #ffffff;
+  --ring: #60A5FA;
+}
+html[data-theme="marco"] body,
+html[data-theme="marco"] p,
+html[data-theme="marco"] li,
+html[data-theme="marco"] span,
+html[data-theme="marco"] label,
+html[data-theme="marco"] div { color: #ffffff; }
+html[data-theme="marco"] .text-muted-foreground,
+html[data-theme="marco"] .text-muted { color: rgba(255,255,255,0.65) !important; }
+
+/* --- 3. Glass cards / panels / translucent surfaces ---
+ * NOTE: backdrop-filter creates a new containing block, which would trap
+ * `position: fixed` popups (rendered inline as siblings inside cards) inside
+ * this card's stacking context and let the sticky header cover them.
+ * So we ONLY apply backdrop-filter on explicit glass classes, never on the
+ * wildcard `.bg-white*` wrappers that often contain inline modals. */
+html[data-theme="marco"] .glass-card,
+html[data-theme="marco"] .glass-panel,
+html[data-theme="marco"] .bg-card,
+html[data-theme="marco"] .bg-popover {
+  background: rgba(15, 25, 55, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+  color: #ffffff !important;
+  /* No backdrop-filter — creates a containing block that traps inline
+   * fixed-positioned popups behind the sticky header. Body-level blur
+   * on the background image already handles the frosted look. */
+}
+html[data-theme="marco"] .bg-white,
+html[data-theme="marco"] .bg-white\/55,
+html[data-theme="marco"] .bg-white\/60,
+html[data-theme="marco"] .bg-white\/70,
+html[data-theme="marco"] .bg-white\/80,
+html[data-theme="marco"] .bg-white\/90,
+html[data-theme="marco"] .bg-slate-50,
+html[data-theme="marco"] .bg-slate-100,
+html[data-theme="marco"] .bg-gray-50,
+html[data-theme="marco"] .bg-gray-100 {
+  background: rgba(15, 25, 55, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+  color: #ffffff !important;
+  /* NO backdrop-filter here — avoids trapping fixed popups. */
+}
+
+/* Tinted info-panel surfaces: keep the tint but drop the neon glow */
+html[data-theme="marco"] [class*="bg-blue-50"],
+html[data-theme="marco"] [class*="bg-sky-50"],
+html[data-theme="marco"] [class*="bg-indigo-50"],
+html[data-theme="marco"] [class*="bg-sapphire-50"],
+html[data-theme="marco"] [class*="bg-sapphire-100"] {
+  background: rgba(59, 130, 246, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* --- 4. Buttons — glass, 14px radius (override the earlier 9999px pill) --- */
+html[data-theme="marco"] button,
+html[data-theme="marco"] [role="tab"],
+html[data-theme="marco"] a.btn-glossy,
+html[data-theme="marco"] a.glass-chip,
+html[data-theme="marco"] .glass-chip,
+html[data-theme="marco"] button.rounded-lg,
+html[data-theme="marco"] button.rounded-md,
+html[data-theme="marco"] button.rounded-xl,
+html[data-theme="marco"] a.rounded-lg,
+html[data-theme="marco"] a.rounded-md {
+  border-radius: 14px !important;
+  transition: background 250ms ease-out, border-color 250ms ease-out,
+              box-shadow 250ms ease-out, transform 250ms ease-out !important;
+}
+/* Keep pill shape only for genuinely round status chips */
+html[data-theme="marco"] .rounded-full,
+html[data-theme="marco"] span.bg-emerald-100,
+html[data-theme="marco"] span.bg-green-100,
+html[data-theme="marco"] span.bg-red-100,
+html[data-theme="marco"] span.bg-rose-100 {
+  border-radius: 9999px !important;
+}
+
+/* Default / secondary glass button */
+html[data-theme="marco"] .glass-chip {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  box-shadow: none !important;
+}
+html[data-theme="marco"] .glass-chip:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+  filter: none !important;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.25) !important;
+}
+
+/* Primary blue button */
+html[data-theme="marco"] .btn-glossy,
+html[data-theme="marco"] .bg-primary,
+html[data-theme="marco"] .bg-sapphire-600,
+html[data-theme="marco"] .bg-sapphire-700,
+html[data-theme="marco"] .bg-sky-600,
+html[data-theme="marco"] .bg-blue-600 {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.55), rgba(37, 99, 235, 0.55)) !important;
+  border: 1px solid rgba(96, 165, 250, 0.45) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.25) !important;
+}
+html[data-theme="marco"] .btn-glossy:hover,
+html[data-theme="marco"] .bg-primary:hover {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.70), rgba(37, 99, 235, 0.70)) !important;
+  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.40) !important;
+}
+
+/* Danger — dark red glass */
+html[data-theme="marco"] .btn-glossy-red,
+html[data-theme="marco"] .bg-red-500,
+html[data-theme="marco"] .bg-red-600,
+html[data-theme="marco"] button[class*="from-red-5"],
+html[data-theme="marco"] button[class*="from-red-6"],
+html[data-theme="marco"] button.bg-red-50,
+html[data-theme="marco"] button.bg-red-100 {
+  background: rgba(239, 68, 68, 0.20) !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  color: #FCA5A5 !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  box-shadow: none !important;
+}
+html[data-theme="marco"] .btn-glossy-red:hover,
+html[data-theme="marco"] .bg-red-500:hover,
+html[data-theme="marco"] .bg-red-600:hover {
+  background: rgba(239, 68, 68, 0.30) !important;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.30) !important;
+}
+
+/* Success — green glass */
+html[data-theme="marco"] .btn-glossy-green,
+html[data-theme="marco"] button.bg-green-500,
+html[data-theme="marco"] button.bg-green-600,
+html[data-theme="marco"] button.bg-green-700,
+html[data-theme="marco"] button.bg-emerald-500,
+html[data-theme="marco"] button.bg-emerald-600,
+html[data-theme="marco"] a.bg-green-600,
+html[data-theme="marco"] a.bg-emerald-600 {
+  background: rgba(16, 185, 129, 0.20) !important;
+  border: 1px solid rgba(16, 185, 129, 0.45) !important;
+  color: #6EE7B7 !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  box-shadow: none !important;
+}
+
+/* Warning — amber glass */
+html[data-theme="marco"] .bg-amber-500,
+html[data-theme="marco"] .bg-orange-500,
+html[data-theme="marco"] button.bg-yellow-300,
+html[data-theme="marco"] button.bg-yellow-400,
+html[data-theme="marco"] button.bg-yellow-500,
+html[data-theme="marco"] button.bg-amber-400,
+html[data-theme="marco"] button.bg-amber-500 {
+  background: rgba(245, 158, 11, 0.20) !important;
+  border: 1px solid rgba(245, 158, 11, 0.45) !important;
+  color: #FCD34D !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  box-shadow: none !important;
+}
+
+/* --- 5. Tabs / active states — subtle blue gradient + soft glow --- */
+html[data-theme="marco"] [data-state="active"],
+html[data-theme="marco"] .tab-active,
+html[data-theme="marco"] .is-active,
+html[data-theme="marco"] [aria-pressed="true"],
+html[data-theme="marco"] [aria-selected="true"] {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.45), rgba(37, 99, 235, 0.45)) !important;
+  border: 1px solid rgba(96, 165, 250, 0.55) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.35) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+}
+
+/* --- 6. Inputs — transparent glass with soft blue focus ring --- */
+html[data-theme="marco"] input,
+html[data-theme="marco"] textarea,
+html[data-theme="marco"] select {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-radius: 12px !important;
+  backdrop-filter: blur(12px) !important;
+  box-shadow: none !important;
+}
+html[data-theme="marco"] input::placeholder,
+html[data-theme="marco"] textarea::placeholder {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+html[data-theme="marco"] input:focus,
+html[data-theme="marco"] textarea:focus,
+html[data-theme="marco"] select:focus {
+  outline: none !important;
+  border-color: rgba(96, 165, 250, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25) !important;
+}
+
+/* --- 7. Tables — transparent, individual glass rows --- */
+html[data-theme="marco"] table {
+  background: transparent !important;
+  border-collapse: separate !important;
+  border-spacing: 0 6px !important;
+}
+html[data-theme="marco"] thead,
+html[data-theme="marco"] thead tr,
+html[data-theme="marco"] th {
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+}
+html[data-theme="marco"] tbody tr,
+html[data-theme="marco"] tbody tr:nth-child(odd),
+html[data-theme="marco"] tbody tr:nth-child(even),
+html[data-theme="marco"] tbody tr:nth-child(odd) td,
+html[data-theme="marco"] tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  transition: background 200ms ease-out !important;
+}
+html[data-theme="marco"] tbody tr:hover,
+html[data-theme="marco"] tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+html[data-theme="marco"] table td {
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+  color: #ffffff !important;
+}
+
+/* --- 8. Headings — clean white with subtle blue glow --- */
+html[data-theme="marco"] h1,
+html[data-theme="marco"] h1.font-normal,
+html[data-theme="marco"] .text-3xl.font-extrabold,
+html[data-theme="marco"] .text-2xl.font-extrabold {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  text-shadow: 0 0 24px rgba(96, 165, 250, 0.25) !important;
+}
+html[data-theme="marco"] h2,
+html[data-theme="marco"] h3,
+html[data-theme="marco"] h4 {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  text-shadow: none !important;
+}
+
+/* --- 9. Scrollbars — thin, transparent, soft blue thumb --- */
+html[data-theme="marco"] * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(96, 165, 250, 0.45) transparent;
+}
+html[data-theme="marco"] *::-webkit-scrollbar { width: 8px; height: 8px; }
+html[data-theme="marco"] *::-webkit-scrollbar-track { background: transparent; }
+html[data-theme="marco"] *::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.45);
+  border-radius: 9999px;
+}
+html[data-theme="marco"] *::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.65);
+}
+
+/* --- 10. Icon stroke weight (Lucide uses stroke=currentColor) --- */
+html[data-theme="marco"] svg {
+  stroke-width: 1.75;
+}
+
+/* --- 11. Kill leftover neon glow filters on borders --- */
+html[data-theme="marco"] .border-l-4,
+html[data-theme="marco"] .border-l-2 {
+  filter: none !important;
+}
+
+/* --- 12. Modal / dialog surfaces --- */
+html[data-theme="marco"] [role="dialog"],
+html[data-theme="marco"] [role="menu"],
+html[data-theme="marco"] [role="listbox"],
+html[data-theme="marco"] [data-radix-popper-content-wrapper] > * {
+  background: rgba(15, 25, 55, 0.75) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(30px) saturate(160%) !important;
+  color: #ffffff !important;
+}
+html[data-theme="marco"] [role="dialog"] h1,
+html[data-theme="marco"] [role="dialog"] h2,
+html[data-theme="marco"] h2[style*="linear-gradient"],
+html[data-theme="marco"] h1[style*="linear-gradient"] {
+  background: none !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  text-shadow: 0 0 20px rgba(96, 165, 250, 0.25) !important;
+  filter: none !important;
+}
+
+/* Keep fixed admin popups above the sticky header in Marco.
+   Earlier Marco background layering gave <main> z-index: 1, which created
+   a stacking context and trapped the evaluation modal underneath the header. */
+html[data-theme="marco"] main {
+  z-index: auto !important;
+}
+
+/* --- Evaluation modal polish (Marco) ---------------------------------
+   The evaluation popup uses .glass-panel + inline `bg-clip-text` gradient
+   labels ("EVALUATION" / "CORRECTIONS") built from dark slate → primary.
+   On the dark navy glass those gradients render nearly invisible, so we
+   swap them for a light gradient scoped to the modal. */
+html[data-theme="marco"] .glass-panel .bg-clip-text,
+html[data-theme="marco"] .glass-card .bg-clip-text {
+  background-image: linear-gradient(
+    90deg,
+    oklch(0.98 0.02 250) 0%,
+    oklch(0.82 0.16 258) 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* Section-label accent bar next to EVALUATION / CORRECTIONS */
+html[data-theme="marco"] .glass-panel .bg-primary {
+  box-shadow: 0 0 10px oklch(0.75 0.22 258 / 0.6);
+}
+
+/* Paste-drop zones inside the modal use `bg-white/20` + dashed borders.
+   Tighten contrast so the dashed outline reads on dark glass. */
+html[data-theme="marco"] .glass-panel .border-dashed {
+  border-color: oklch(0.75 0.18 258 / 0.45) !important;
+}
+html[data-theme="marco"] .glass-panel .border-dashed:hover,
+html[data-theme="marco"] .glass-panel .border-dashed:focus {
+  border-color: oklch(0.82 0.22 258 / 0.85) !important;
+}
+
+/* --- Evaluation-style fullscreen modals (Marco) ----------------------
+   Target the outer wrapper `.fixed.inset-0.z-50` used by the Evaluate
+   modal so we can commit to the deep-navy look from the reference
+   without changing how .glass-panel/.glass-card render elsewhere. */
+html[data-theme="marco"] .fixed.inset-0.z-50 > .glass-panel {
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(80, 140, 230, 0.22) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(22, 40, 82, 0.55) 0%, rgba(16, 30, 66, 0.62) 100%) !important;
+  border: 1px solid rgba(140, 185, 255, 0.32) !important;
+  border-radius: 20px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(180, 215, 255, 0.22),
+    0 0 0 1px rgba(100, 160, 240, 0.10),
+    0 30px 80px -24px rgba(0, 0, 0, 0.55),
+    0 0 80px -10px rgba(90, 150, 240, 0.28) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+}
+
+/* Row cards inside the modal — solid dark navy with a hair cyan border */
+html[data-theme="marco"] .fixed.inset-0.z-50 .glass-card {
+  background: linear-gradient(180deg, rgba(24, 44, 88, 0.55) 0%, rgba(18, 34, 72, 0.60) 100%) !important;
+  border: 1px solid rgba(140, 185, 255, 0.22) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(180, 215, 255, 0.14),
+    0 8px 20px -14px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(6px) saturate(140%) !important;
+}
+html[data-theme="marco"] .fixed.inset-0.z-50 .glass-card:hover {
+  border-color: rgba(140, 190, 255, 0.35) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(160, 200, 255, 0.14),
+    0 0 22px -6px rgba(90, 150, 240, 0.35),
+    0 10px 24px -12px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Header row of the modal — soften the white gradient strip so it blends */
+html[data-theme="marco"] .fixed.inset-0.z-50 .glass-panel > .shrink-0 {
+  background: linear-gradient(180deg, rgba(60, 100, 180, 0.28) 0%, transparent 100%) !important;
+  border-bottom: 1px solid rgba(140, 185, 255, 0.18) !important;
+}
+
+/* Modal backdrop overlay — deepen so waves recede behind the panel */
+html[data-theme="marco"] .fixed.inset-0.z-50 {
+  background: rgba(10, 22, 52, 0.45) !important;
+  backdrop-filter: blur(8px) saturate(140%) !important;
+}
+
+/* Paste / textarea inputs inside the modal — dark translucent inputs */
+html[data-theme="marco"] .fixed.inset-0.z-50 textarea,
+html[data-theme="marco"] .fixed.inset-0.z-50 .glass-card .border-dashed {
+  background: rgba(20, 38, 78, 0.45) !important;
+  border-color: rgba(140, 185, 255, 0.40) !important;
+  color: #ffffff !important;
+}
+
+/* =========================================================
+   Chat widget — theme-aware surface, bubbles, composer.
+   Derived from live semantic tokens so it adapts to every
+   theme (light, midnight, mint, sunset, violet, neon, aurora,
+   platinum, obsidian, marco) automatically.
+   ========================================================= */
+
+.chat-header-bar {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--primary) 92%, black 8%),
+    color-mix(in oklab, var(--primary) 55%, black 45%)
+  );
+  color: var(--primary-foreground);
+  border-bottom: 1px solid color-mix(in oklab, var(--primary-foreground) 22%, transparent);
+}
+.chat-header-title {
+  color: var(--primary-foreground);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  letter-spacing: 0.2em;
+}
+.chat-header-btn {
+  background: color-mix(in oklab, var(--primary-foreground) 18%, transparent);
+  color: var(--primary-foreground);
+  border: 1px solid color-mix(in oklab, var(--primary-foreground) 30%, transparent);
+  transition: background 160ms ease, transform 160ms ease;
+}
+.chat-header-btn:hover {
+  background: color-mix(in oklab, var(--primary-foreground) 30%, transparent);
+  transform: scale(1.05);
+}
+
+.chat-body-scroll {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--card) 92%, transparent),
+    color-mix(in oklab, var(--card) 78%, transparent)
+  );
+  color: var(--card-foreground);
+}
+.chat-body-scroll .text-muted-foreground { color: color-mix(in oklab, var(--card-foreground) 65%, transparent); }
+
+/* Own message bubble — filled with the theme's primary */
+.chat-bubble-mine {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--primary) 100%, transparent),
+    color-mix(in oklab, var(--primary) 70%, black 30%)
+  );
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 12px -6px color-mix(in oklab, var(--primary) 55%, transparent);
+  border: 1px solid color-mix(in oklab, var(--primary-foreground) 25%, transparent);
+}
+
+/* Coach bubble (received, from coach) — accent tint */
+.chat-bubble-coach {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--accent) 22%, var(--card) 78%),
+    color-mix(in oklab, var(--accent) 12%, var(--card) 88%)
+  );
+  color: var(--card-foreground);
+  border: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+  box-shadow: 0 4px 12px -8px color-mix(in oklab, var(--accent) 40%, transparent);
+}
+
+/* Other user bubble — neutral surface */
+.chat-bubble-other {
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--muted) 90%, var(--card) 10%),
+    color-mix(in oklab, var(--muted) 70%, var(--card) 30%)
+  );
+  color: var(--foreground);
+  border: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
+  box-shadow: 0 4px 12px -8px rgba(0, 0, 0, 0.25);
+}
+
+/* Quoted reply preview above a bubble */
+.chat-reply-preview {
+  background: color-mix(in oklab, var(--muted) 70%, var(--card) 30%);
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+  border: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
+}
+
+/* Composer bar and its controls */
+.chat-composer-bar {
+  background: color-mix(in oklab, var(--card) 88%, transparent);
+  border-top: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
+  backdrop-filter: blur(10px) saturate(140%);
+}
+.chat-input {
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  color: var(--foreground);
+  border: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
+}
+.chat-input::placeholder { color: color-mix(in oklab, var(--foreground) 45%, transparent); }
+.chat-input:focus { outline: none; box-shadow: 0 0 0 2px color-mix(in oklab, var(--primary) 45%, transparent); border-color: color-mix(in oklab, var(--primary) 60%, transparent); }
+.chat-attach-btn {
+  background: color-mix(in oklab, var(--background) 92%, transparent);
+  color: var(--primary);
+  border: 1px solid color-mix(in oklab, var(--border) 100%, transparent);
+}
+.chat-attach-btn:hover { background: color-mix(in oklab, var(--background) 100%, transparent); }
+
+.chat-reply-active {
+  background: color-mix(in oklab, var(--primary) 12%, var(--card) 88%);
+  border-left: 2px solid var(--primary);
+  color: var(--foreground);
+}
+.chat-reply-active .chat-reply-active-label { color: var(--primary); }
+
+.chat-meta { color: color-mix(in oklab, var(--foreground) 55%, transparent); }
+.chat-seen { color: color-mix(in oklab, var(--primary) 85%, transparent); }
+
+/* Send button — reuse primary for consistency across themes */
+.chat-send-btn {
+  background: linear-gradient(135deg, var(--primary), color-mix(in oklab, var(--primary) 60%, black 40%));
+  color: var(--primary-foreground);
+  border: 1px solid color-mix(in oklab, var(--primary-foreground) 20%, transparent);
+  box-shadow: 0 4px 12px -6px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+.chat-send-btn:hover { filter: brightness(1.08); }
+.chat-send-btn:disabled { opacity: 0.4; }
+
+/* =====================================================================
+ * .theme-invariant — opt-out scope for panels with hardcoded light
+ * backgrounds (light gradients, bg-amber-50, bg-emerald-100, etc.).
+ * Restores Tailwind's original dark text values so dark themes don't
+ * repaint the text light and leave it invisible on the still-light card.
+ * Apply to modals/banners like DosDontsModal, OtherToolsModal, chat
+ * broadcast card, AttendanceCheckModal, etc.
+ * ===================================================================== */
+
+html[data-theme] .theme-invariant,
+html[data-theme] .theme-invariant *,
+html.dark .theme-invariant,
+html.dark .theme-invariant * {
+  /* neutralize inherited light text from dark-theme body overrides */
+}
+
+/* Text tokens — restore Tailwind slate/gray/neutral/zinc values */
+html[data-theme] .theme-invariant .text-slate-900,
+html[data-theme] .theme-invariant .text-gray-900,
+html[data-theme] .theme-invariant .text-neutral-900,
+html[data-theme] .theme-invariant .text-zinc-900,
+html[data-theme] .theme-invariant .text-black,
+html.dark .theme-invariant .text-slate-900,
+html.dark .theme-invariant .text-gray-900,
+html.dark .theme-invariant .text-black { color: #0f172a !important; }
+
+html[data-theme] .theme-invariant .text-slate-800,
+html[data-theme] .theme-invariant .text-gray-800,
+html[data-theme] .theme-invariant .text-neutral-800,
+html[data-theme] .theme-invariant .text-zinc-800,
+html.dark .theme-invariant .text-slate-800,
+html.dark .theme-invariant .text-gray-800 { color: #1e293b !important; }
+
+html[data-theme] .theme-invariant .text-slate-700,
+html[data-theme] .theme-invariant .text-gray-700,
+html[data-theme] .theme-invariant .text-neutral-700,
+html[data-theme] .theme-invariant .text-zinc-700,
+html.dark .theme-invariant .text-slate-700,
+html.dark .theme-invariant .text-gray-700 { color: #334155 !important; }
+
+html[data-theme] .theme-invariant .text-slate-600,
+html[data-theme] .theme-invariant .text-gray-600,
+html[data-theme] .theme-invariant .text-neutral-600,
+html[data-theme] .theme-invariant .text-zinc-600,
+html.dark .theme-invariant .text-slate-600,
+html.dark .theme-invariant .text-gray-600 { color: #475569 !important; }
+
+html[data-theme] .theme-invariant .text-slate-500,
+html[data-theme] .theme-invariant .text-gray-500,
+html[data-theme] .theme-invariant .text-neutral-500,
+html[data-theme] .theme-invariant .text-zinc-500,
+html.dark .theme-invariant .text-slate-500,
+html.dark .theme-invariant .text-gray-500 { color: #64748b !important; }
+
+html[data-theme] .theme-invariant .text-slate-400,
+html[data-theme] .theme-invariant .text-gray-400,
+html.dark .theme-invariant .text-slate-400 { color: #94a3b8 !important; }
+
+/* Colored text tokens */
+html[data-theme] .theme-invariant .text-amber-950,
+html.dark .theme-invariant .text-amber-950 { color: #451a03 !important; }
+html[data-theme] .theme-invariant .text-amber-900,
+html.dark .theme-invariant .text-amber-900 { color: #78350f !important; }
+html[data-theme] .theme-invariant .text-amber-800,
+html.dark .theme-invariant .text-amber-800 { color: #92400e !important; }
+html[data-theme] .theme-invariant .text-amber-700,
+html.dark .theme-invariant .text-amber-700 { color: #b45309 !important; }
+
+html[data-theme] .theme-invariant .text-rose-950,
+html.dark .theme-invariant .text-rose-950 { color: #4c0519 !important; }
+html[data-theme] .theme-invariant .text-rose-900,
+html.dark .theme-invariant .text-rose-900 { color: #881337 !important; }
+html[data-theme] .theme-invariant .text-rose-800,
+html.dark .theme-invariant .text-rose-800 { color: #9f1239 !important; }
+html[data-theme] .theme-invariant .text-rose-700,
+html.dark .theme-invariant .text-rose-700 { color: #be123c !important; }
+html[data-theme] .theme-invariant .text-rose-600,
+html.dark .theme-invariant .text-rose-600 { color: #e11d48 !important; }
+
+html[data-theme] .theme-invariant .text-red-900,
+html.dark .theme-invariant .text-red-900 { color: #7f1d1d !important; }
+html[data-theme] .theme-invariant .text-red-800,
+html.dark .theme-invariant .text-red-800 { color: #991b1b !important; }
+html[data-theme] .theme-invariant .text-red-700,
+html.dark .theme-invariant .text-red-700 { color: #b91c1c !important; }
+html[data-theme] .theme-invariant .text-red-600,
+html.dark .theme-invariant .text-red-600 { color: #dc2626 !important; }
+html[data-theme] .theme-invariant .text-red-500,
+html.dark .theme-invariant .text-red-500 { color: #ef4444 !important; }
+
+html[data-theme] .theme-invariant .text-emerald-950,
+html.dark .theme-invariant .text-emerald-950 { color: #022c22 !important; }
+html[data-theme] .theme-invariant .text-emerald-900,
+html.dark .theme-invariant .text-emerald-900 { color: #064e3b !important; }
+html[data-theme] .theme-invariant .text-emerald-800,
+html.dark .theme-invariant .text-emerald-800 { color: #065f46 !important; }
+html[data-theme] .theme-invariant .text-emerald-700,
+html.dark .theme-invariant .text-emerald-700 { color: #047857 !important; }
+html[data-theme] .theme-invariant .text-emerald-600,
+html.dark .theme-invariant .text-emerald-600 { color: #059669 !important; }
+
+html[data-theme] .theme-invariant .text-indigo-700,
+html.dark .theme-invariant .text-indigo-700 { color: #4338ca !important; }
+html[data-theme] .theme-invariant .text-indigo-600,
+html.dark .theme-invariant .text-indigo-600 { color: #4f46e5 !important; }
+html[data-theme] .theme-invariant .text-blue-700,
+html.dark .theme-invariant .text-blue-700 { color: #1d4ed8 !important; }
+html[data-theme] .theme-invariant .text-blue-600,
+html.dark .theme-invariant .text-blue-600 { color: #2563eb !important; }
+
+/* Background tokens — keep light surfaces light inside .theme-invariant */
+html[data-theme] .theme-invariant .bg-white,
+html[data-theme] .theme-invariant .bg-white\/55,
+html[data-theme] .theme-invariant .bg-white\/60,
+html[data-theme] .theme-invariant .bg-white\/70,
+html[data-theme] .theme-invariant .bg-white\/80,
+html[data-theme] .theme-invariant .bg-white\/90,
+html.dark .theme-invariant .bg-white { background-color: #ffffff !important; color: inherit !important; }
+
+html[data-theme] .theme-invariant .bg-slate-50 { background-color: #f8fafc !important; }
+html[data-theme] .theme-invariant .bg-slate-100 { background-color: #f1f5f9 !important; }
+html[data-theme] .theme-invariant .bg-amber-50 { background-color: #fffbeb !important; color: inherit !important; }
+html[data-theme] .theme-invariant .bg-amber-100 { background-color: #fef3c7 !important; }
+html[data-theme] .theme-invariant .bg-rose-50 { background-color: #fff1f2 !important; color: inherit !important; }
+html[data-theme] .theme-invariant .bg-rose-100 { background-color: #ffe4e6 !important; }
+html[data-theme] .theme-invariant .bg-red-50 { background-color: #fef2f2 !important; color: inherit !important; }
+html[data-theme] .theme-invariant .bg-red-100 { background-color: #fee2e2 !important; }
+html[data-theme] .theme-invariant .bg-emerald-50 { background-color: #ecfdf5 !important; color: inherit !important; }
+html[data-theme] .theme-invariant .bg-emerald-100 { background-color: #d1fae5 !important; }
+html[data-theme] .theme-invariant .bg-blue-50 { background-color: #eff6ff !important; color: inherit !important; }
+html[data-theme] .theme-invariant .bg-blue-100 { background-color: #dbeafe !important; }
+html[data-theme] .theme-invariant .bg-indigo-50 { background-color: #eef2ff !important; }
+html[data-theme] .theme-invariant .bg-indigo-100 { background-color: #e0e7ff !important; }
+html[data-theme] .theme-invariant .bg-sky-50 { background-color: #f0f9ff !important; }
+html[data-theme] .theme-invariant .bg-yellow-50 { background-color: #fefce8 !important; }
+html[data-theme] .theme-invariant .bg-yellow-100 { background-color: #fef9c3 !important; }
+
+/* Comics theme also flattens some surfaces; keep invariant panels untouched */
+html[data-theme="comics"] .theme-invariant,
+html[data-theme="comics"] .theme-invariant * {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  text-shadow: none !important;
+}
+html[data-theme="comics"] .theme-invariant button,
+html[data-theme="comics"] .theme-invariant .rounded-lg,
+html[data-theme="comics"] .theme-invariant .rounded-xl,
+html[data-theme="comics"] .theme-invariant .rounded-2xl {
+  border-color: inherit !important;
+}
+
+/* ScoreTable — always render as an XLSX-style sheet regardless of theme.
+   Beats theme table overrides (which use !important) so cells stay readable. */
+.score-sheet { background: #ffffff !important; color: #000 !important; }
+.score-sheet table { color: #000 !important; background: transparent !important; }
+.score-sheet thead th {
+  background: #1f6e3b !important;
+  color: #ffffff !important;
+  border-color: #0f4322 !important;
+}
+.score-sheet tbody tr td,
+.score-sheet tbody tr:hover td { color: #000 !important; border-color: #cfcfcf !important; }
+.score-sheet tbody tr:nth-child(odd) td,
+.score-sheet tbody tr:nth-child(odd):hover td { background-color: #ffffff !important; }
+.score-sheet tbody tr:nth-child(even) td,
+.score-sheet tbody tr:nth-child(even):hover td { background-color: #f7f7f7 !important; }
+.score-sheet .text-red-600 { color: #dc2626 !important; }
